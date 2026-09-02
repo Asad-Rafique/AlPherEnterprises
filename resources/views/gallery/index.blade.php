@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Customer Gallery — Prosphere Football</title>
+<title>Customer Gallery — Legacy Leather Jackets</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={theme:{extend:{colors:{cream:{DEFAULT:'#F4F1EA',dark:'#EBE6DB'},navy:{DEFAULT:'#1B2035',light:'#252D48'},gold:{DEFAULT:'#C9972A',light:'#E0AD3A',pale:'#FDF3DC'}},fontFamily:{sans:['Inter','sans-serif'],display:['"DM Sans"','Inter','sans-serif']}}}}</script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@300;400;500;600&display=optional" rel="stylesheet"/>
@@ -24,9 +24,9 @@ body{background:#F4F1EA;font-family:'Inter',sans-serif;-webkit-font-smoothing:an
 .gcard img{width:100%;height:100%;object-fit:contain;background:#F8F6F0;padding:12px;transition:transform .4s ease}
 .gcard:hover img{transform:scale(1.08)}
 
-/* PROSPHERE RIBBON (top-left gold diagonal) */
+/* LEGACY LEATHER RIBBON (top-left gold diagonal) */
 .ribbon{position:absolute;top:0;left:0;width:72px;height:72px;overflow:hidden;z-index:10;pointer-events:none}
-.ribbon::before{content:'PROSPHERE';position:absolute;top:14px;left:-20px;width:90px;text-align:center;background:linear-gradient(135deg,#C9972A,#E0AD3A);color:#fff;font-size:7px;font-weight:800;letter-spacing:.1em;padding:4px 0;transform:rotate(-45deg);transform-origin:center}
+.ribbon::before{content:'LEGACY';position:absolute;top:14px;left:-20px;width:90px;text-align:center;background:linear-gradient(135deg,#C9972A,#E0AD3A);color:#fff;font-size:7px;font-weight:800;letter-spacing:.1em;padding:4px 0;transform:rotate(-45deg);transform-origin:center}
 
 /* HOVER OVERLAY */
 .hover-info{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(27,32,53,.92) 0%,transparent 100%);padding:14px 12px 12px;transform:translateY(100%);transition:transform .25s ease;border-radius:0 0 12px 12px}
@@ -59,21 +59,21 @@ h1, h2, h3, .font-display{
 
 <!-- ANNOUNCE -->
 <div class="announce">
-  <span>WORLDWIDE EXPORT</span><span>·</span><span>FIFA-GRADE MANUFACTURING</span>
+  <span>WORLDWIDE EXPORT</span><span>·</span><span>PREMIUM LEATHER CRAFTSMANSHIP</span>
   <span>·</span><span>EN · USD</span><span>·</span><span>+92 300 000 0000</span>
-  <span>·</span><span>export@prospherefootball.com</span>
+  <span>·</span><span>export@legacyleather.com</span>
 </div>
 
 <!-- NAV -->
 <header class="topbar">
   <div class="max-w-7xl mx-auto px-5 flex items-center justify-between h-14 gap-4">
     <a href="/" class="flex items-center gap-2.5 shrink-0">
-      <div class="w-8 h-8 bg-navy rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">P</span></div>
-      <div><span class="font-display font-extrabold text-navy text-[15px]">PROSPHERE</span><br/><span class="text-gold font-display font-bold text-[11px] tracking-wider leading-none">FOOTBALL</span></div>
+      <div class="w-8 h-8 bg-navy rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">L</span></div>
+      <div><span class="font-display font-extrabold text-navy text-[15px]">LEGACY</span><br/><span class="text-gold font-display font-bold text-[11px] tracking-wider leading-none">LEATHER</span></div>
     </a>
     <nav class="hidden lg:flex items-center gap-5">
       <a href="/"             class="nav-link">Home</a>
-      <a href="/designer"   class="nav-link">Designer</a>
+      <a href="/inspiration"   class="nav-link">Inspiration</a>
       <a href="/manufacturing"class="nav-link">Manufacturing</a>
       <a href="/oem"          class="nav-link">OEM</a>
       <a href="/industry-solutions"   class="nav-link">Industries</a>
@@ -109,8 +109,8 @@ font-family:'Manrope',sans-serif;
 font-weight:800;
 font-size:80px;
 line-height:1.05;
-color:#1B2035;">Customer-designed<br/>footballs</h1>
-    <p class="text-gray-400 text-sm">Every ball below was crafted in our Sialkot workshop for a real client.</p>
+color:#1B2035;">Customer-designed<br/>leather jackets</h1>
+    <p class="text-gray-400 text-sm">Every jacket below was crafted in our workshop for a real client.</p>
   </div>
 
   <!-- Category filter -->
@@ -158,7 +158,7 @@ color:#1B2035;">Customer-designed<br/>footballs</h1>
 
   @if($products->isEmpty())
   <div class="text-center py-24 bg-white rounded-2xl border border-gray-100">
-    <div class="text-6xl mb-4">⚽</div>
+    <div class="text-6xl mb-4">🧥</div>
     <p class="text-gray-400">No products found. Run <code>php artisan db:seed</code></p>
   </div>
   @endif
@@ -170,10 +170,10 @@ color:#1B2035;">Customer-designed<br/>footballs</h1>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10">
       <div>
         <div class="flex items-center gap-2 mb-4">
-          <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">P</span></div>
-          <div><span class="font-display font-extrabold text-white text-base">PROSPHERE</span><br/><span class="text-gold font-display font-bold text-[11px]">FOOTBALL</span></div>
+          <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">L</span></div>
+          <div><span class="font-display font-extrabold text-white text-base">LEGACY</span><br/><span class="text-gold font-display font-bold text-[11px]">LEATHER</span></div>
         </div>
-        <p class="text-white/40 text-sm leading-relaxed mb-5">We manufacture custom football solutions for clubs, academies, sports brands, distributors, and international buyers worldwide. OEM, private label and bulk production across 40+ countries.</p>
+        <p class="text-white/40 text-sm leading-relaxed mb-5">We craft custom leather jackets for men, women, and kids — private label, OEM and bulk production for retailers, brands, and distributors worldwide. Genuine leather, hand-finished, exported to 40+ countries.</p>
         <div class="flex gap-2">
           @foreach(['ig','fb','li','yt'] as $s)
           <a href="#" class="w-8 h-8 rounded-full bg-white/8 hover:bg-gold flex items-center justify-center text-white/50 hover:text-white text-[10px] font-bold uppercase transition-colors">{{ $s }}</a>
@@ -192,11 +192,11 @@ color:#1B2035;">Customer-designed<br/>footballs</h1>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">Business</h4>
         <ul class="space-y-2.5">
           @foreach([
-  ['Custom Designer','designer'],
+  ['Inspiration','inspiration'],
   ['OEM & Private Label', 'oem'],
   ['Industry Solutions', 'industry-solutions'],
   ['Distributor Portal', 'distributors'],
-  ['Compare Footballs', 'compare'],
+  ['Compare Jackets', 'compare'],
 ] as $item)
 <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
 @endforeach
@@ -205,14 +205,14 @@ color:#1B2035;">Customer-designed<br/>footballs</h1>
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">Global Office</h4>
         <address class="not-italic text-white/40 text-sm space-y-2">
-          <p>Prosphere Industrial Park,<br/>Sialkot, Pakistan</p>
+          <p>Legacy Leather Industrial Park,<br/>Sialkot, Pakistan</p>
           <p><a href="tel:+9230000000000" class="hover:text-white transition-colors">+92 300 000 0000</a></p>
-          <p><a href="mailto:export@prospherefootball.com" class="hover:text-white transition-colors">export@prospherefootball.com</a></p>
+          <p><a href="mailto:export@legacyleather.com" class="hover:text-white transition-colors">export@legacyleather.com</a></p>
         </address>
       </div>
     </div>
     <div class="border-t border-white/8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="text-white/30 text-xs">© {{ date('Y') }} Prosphere Football. All rights reserved.</p>
+      <p class="text-white/30 text-xs">© {{ date('Y') }} Legacy Leather. All rights reserved.</p>
       <div class="flex gap-4">
         <a href="#" class="text-white/30 hover:text-white/60 text-xs">Crafted in Sialkot · Trusted Worldwide</a>
       </div>

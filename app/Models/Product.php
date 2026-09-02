@@ -87,65 +87,68 @@ class Product extends Model
         return null;
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Legacy Leather Categories
+    |--------------------------------------------------------------------------
+    */
+
     public static function getCategoryLabel(string $category): string
     {
         return match ($category) {
-            'match'       => 'Match Footballs',
-            'training'    => 'Training Footballs',
-            'club'        => 'Club Footballs',
-            'academy'     => 'Academy Footballs',
-            'tournament'  => 'Tournament',
-            'promotional' => 'Promotional',
-            'futsal'      => 'Futsal',
-            'mini'        => 'Mini Footballs',
-            'signature'   => 'Signature Premium',
-            'premium'     => 'Premium Collection',
-            default       => ucfirst($category),
+            'men'       => 'Men’s Leather Jackets',
+            'women'     => 'Women’s Leather Jackets',
+            'kids'      => 'Kids Leather Jackets',
+            'biker'     => 'Biker Jackets',
+            'bomber'    => 'Bomber Jackets',
+            'classic'   => 'Classic Leather Jackets',
+            'premium'   => 'Premium Collection',
+            'signature' => 'Signature Collection',
+            default     => ucfirst($category),
         };
     }
 
     public static function getCategoryIcon(string $category): string
     {
         return match ($category) {
-            'match'       => '⚽',
-            'training'    => '🏋️',
-            'club'        => '🏆',
-            'academy'     => '🎓',
-            'tournament'  => '🥇',
-            'promotional' => '🎁',
-            'futsal'      => '🏟️',
-            'mini'        => '✨',
-            'signature'   => '💎',
-            'premium'     => '👑',
-            default       => '⚽',
+            'men'       => '🧥',
+            'women'     => '✨',
+            'kids'      => '🧒',
+            'biker'     => '🏍️',
+            'bomber'    => '🔥',
+            'classic'   => '🤎',
+            'premium'   => '👑',
+            'signature' => '💎',
+            default     => '🧥',
         };
     }
 
     public static function categories(): array
     {
         return [
-            'match'      => 'Match Footballs',
-            'training'   => 'Training Footballs',
-            'club'       => 'Club Footballs',
-            'academy'    => 'Academy Footballs',
-            'tournament' => 'Tournament',
-            'premium'    => 'Premium Collection',
+            'men'       => 'Men’s Leather Jackets',
+            'women'     => 'Women’s Leather Jackets',
+            'kids'      => 'Kids Leather Jackets',
+            'biker'     => 'Biker Jackets',
+            'bomber'    => 'Bomber Jackets',
+            'classic'   => 'Classic Leather Jackets',
+            'premium'   => 'Premium Collection',
         ];
     }
 
     public static function allSeries(): array
     {
         return [
-            'Pro Match',
-            'Stadium Elite',
-            'Tournament Pro',
-            'Champion League',
-            'Velocity X',
-            'Heritage Gold',
+            'Aurum Collection',
+            'Heritage Collection',
+            'Classic Leather',
+            'Biker Series',
+            'Urban Rider',
+            'Vintage Reserve',
             'Signature Edition',
-            'Limited Reserve',
-            'Onyx Elite',
-            'Aurum',
+            'Limited Collection',
+            'Onyx Collection',
+            'Legacy Gold',
         ];
     }
 }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Contact KickCraft — Prosphere Football</title>
+<title>Contact Us — Legacy Leather</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -95,10 +95,10 @@
 
 {{-- ── ANNOUNCE ── --}}
 <div class="announce">
-  <span>WORLDWIDE EXPORT · FIFA-GRADE MANUFACTURING</span>
+  <span>WORLDWIDE EXPORT · PREMIUM LEATHER CRAFTSMANSHIP</span>
   <span>EN · USD</span>
   <span>+92 300 000 0000</span>
-  <span>export@prospherefootball.com</span>
+  <span>export@legacyleather.com</span>
 </div>
 
 {{-- ── NAV ── --}}
@@ -108,18 +108,18 @@
     {{-- Logo --}}
     <a href="/" class="flex items-center gap-2.5 shrink-0">
       <div class="w-8 h-8 bg-navy rounded-lg flex items-center justify-center">
-        <span class="text-white font-display font-extrabold text-sm">P</span>
+        <span class="text-white font-display font-extrabold text-sm">L</span>
       </div>
       <div class="leading-tight">
-        <div class="font-display font-extrabold text-navy text-[15px] leading-none">PROSPHERE</div>
-        <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">FOOTBALL</div>
+        <div class="font-display font-extrabold text-navy text-[15px] leading-none">LEGACY</div>
+        <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">LEATHER</div>
       </div>
     </a>
 
     {{-- Nav links --}}
     <nav class="hidden lg:flex items-center gap-5">
       <a href="/"             class="nav-link">Home</a>
-      <a href="/designer"   class="nav-link">Designer</a>
+      <a href="/inspiration"   class="nav-link">Inspiration</a>
       <a href="/manufacturing"class="nav-link">Manufacturing</a>
       <a href="/oem"          class="nav-link">OEM</a>
       <a href="/industry-solutions"   class="nav-link">Industries</a>
@@ -188,7 +188,7 @@ color:#1B2035;">
       </a>
 
       {{-- Email --}}
-      <a href="mailto:hello@prosphere.co" class="info-card">
+      <a href="mailto:hello@legacyleather.com" class="info-card">
         <div class="info-icon">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -197,7 +197,7 @@ color:#1B2035;">
         </div>
         <div>
           <p class="font-display font-bold text-navy text-sm">Email</p>
-          <p class="text-gray-400 text-xs mt-0.5">hello@prosphere.co</p>
+          <p class="text-gray-400 text-xs mt-0.5">hello@legacyleather.com</p>
         </div>
       </a>
 
@@ -227,7 +227,7 @@ color:#1B2035;">
         </div>
         <div>
           <p class="font-display font-bold text-navy text-sm">Workshop</p>
-          <p class="text-gray-400 text-xs mt-0.5">ProSphere, Sialkot, Pakistan</p>
+          <p class="text-gray-400 text-xs mt-0.5">Legacy Leather, Sialkot, Pakistan</p>
         </div>
       </div>
 
@@ -286,7 +286,7 @@ color:#1B2035;">
         <div>
           <label class="form-label">Subject</label>
           <input type="text" name="subject" id="f-subject"
-                 class="form-input" placeholder="e.g. Custom football quote"/>
+                 class="form-input" placeholder="e.g. Custom leather jacket quote"/>
         </div>
 
         {{-- Message --}}
@@ -319,15 +319,15 @@ color:#1B2035;">
       <div>
         <div class="flex items-center gap-2.5 mb-4">
           <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center">
-            <span class="text-white font-display font-extrabold text-sm">P</span>
+            <span class="text-white font-display font-extrabold text-sm">L</span>
           </div>
           <div>
-            <div class="font-display font-extrabold text-white text-[15px] leading-none">PROSPHERE</div>
-            <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">FOOTBALL</div>
+            <div class="font-display font-extrabold text-white text-[15px] leading-none">LEGACY</div>
+            <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">LEATHER</div>
           </div>
         </div>
         <p class="text-white/40 text-sm leading-relaxed mb-5">
-          We manufacture custom football solutions for clubs, academies, sports brands, distributors, and international buyers worldwide. OEM, private label and bulk production across 40+ countries.
+          We craft custom leather jacket solutions for retailers, boutiques, fashion brands, distributors, and international buyers worldwide. OEM, private label and bulk production across 40+ countries.
         </p>
         <div class="flex gap-2">
           {{-- Instagram --}}
@@ -353,7 +353,7 @@ color:#1B2035;">
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">COMPANY</h4>
         <ul class="space-y-2.5">
-          @foreach([['Brand Story','brand-story'], ['Manufacturing','manufacturing'], ['Innovation Lab','innovation'], ['Certifications','certifications'], ['Global Projects','global-projects'],] as $item)
+          @foreach([['Brand Story','brand-story'], ['Manufacturing','manufacturing'], ['Explore Our Brand','inspiration'], ['Certifications','certifications'], ['Global Projects','global-projects'],] as $item)
           <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
           @endforeach
         </ul>
@@ -364,11 +364,11 @@ color:#1B2035;">
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">Business</h4>
         <ul class="space-y-2.5">
           @foreach([
-  ['Custom Designer','designer'],
+  ['Inspiration','inspiration'],
   ['OEM & Private Label', 'oem'],
   ['Industry Solutions', 'industry-solutions'],
   ['Distributor Portal', 'distributors'],
-  ['Compare Footballs', 'compare'],
+  ['Compare Jackets', 'compare'],
 ] as $item)
 <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
 @endforeach
@@ -381,7 +381,7 @@ color:#1B2035;">
         <address class="not-italic text-white/40 text-sm space-y-3 leading-relaxed">
           <div class="flex items-start gap-2">
             <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span>Prosphere Industrial Park,<br/>Sialkot, Pakistan</span>
+            <span>Legacy Leather Industrial Park,<br/>Sialkot, Pakistan</span>
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
@@ -389,7 +389,7 @@ color:#1B2035;">
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            <a href="mailto:export@prospherefootball.com" class="hover:text-white transition-colors">export@prospherefootball.com</a>
+            <a href="mailto:export@legacyleather.com" class="hover:text-white transition-colors">export@legacyleather.com</a>
           </div>
         </address>
       </div>
@@ -398,7 +398,7 @@ color:#1B2035;">
 
     {{-- Footer bottom --}}
     <div class="border-t border-white/8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="text-white/30 text-xs">© {{ date('Y') }} Prosphere Football. All rights reserved.</p>
+      <p class="text-white/30 text-xs">© {{ date('Y') }} Legacy Leather. All rights reserved.</p>
       <p class="text-white/30 text-xs">Crafted in Sialkot · Trusted Worldwide</p>
     </div>
   </div>

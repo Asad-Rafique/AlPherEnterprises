@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>@yield('title','Prosphere Football — Global Custom Football Manufacturer')</title>
+  <title>@yield('title','Legacy Leather — Global Custom Leather Jacket Manufacturer')</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -70,10 +70,10 @@
     .cart-count{position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:#C9972A;border-radius:50%;color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif}
 
     /* PAGE BUTTONS */
-    .btn-gold{background:linear-gradient(135deg,#C9972A,#E0AC30);color:#fff;font-family:'DM Sans',sans-serif;font-weight:900;font-size:13px;letter-spacing:.05em;transition:filter .15s;box-shadow:0 4px 12px rgba(201,151,42,.3)}
-    .btn-gold:hover{filter:brightness(1.07)}
+    .btn-gold{background:linear-gradient(135deg,#C9972A,#E0AC30);color:#fff;font-family:'DM Sans',sans-serif;font-weight:900;font-size:13px;letter-spacing:.05em;transition:filter .15s,transform .15s;box-shadow:0 4px 12px rgba(201,151,42,.3)}
+    .btn-gold:hover{filter:brightness(1.07);transform:translateY(-2px)}
     .btn-outline-dark{border:2px solid #1A1F2E;color:#1A1F2E;font-family:'DM Sans',sans-serif;font-weight:800;font-size:13px;transition:all .15s}
-    .btn-outline-dark:hover{background:#1A1F2E;color:#F4EFE6}
+    .btn-outline-dark:hover{background:#1A1F2E;color:#F4EFE6;transform:translateY(-2px)}
 
     /* COLORS */
     .bg-cream{background-color:#F4EFE6}
@@ -93,12 +93,16 @@
     .badge-sale{background:#ef4444;color:#fff}
     .badge-hot {background:#C9972A;color:#fff}
 
-    .stat-card{background:#fff;border:1.5px solid rgba(0,0,0,.06);border-radius:14px}
-    .process-step{background:#fff;border:1.5px solid rgba(0,0,0,.07);border-radius:14px}
+    .stat-card{background:#fff;border:1.5px solid rgba(0,0,0,.06);border-radius:14px;transition:transform .25s,box-shadow .25s}
+    .stat-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    .process-step{background:#fff;border:1.5px solid rgba(0,0,0,.07);border-radius:14px;transition:transform .25s,box-shadow .25s}
+    .process-step:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
     .innov-card{background:#fff;border:1.5px solid rgba(0,0,0,.07);border-radius:14px;transition:all .2s}
-.innov-card:hover{border-color:rgba(201,151,42,.4);box-shadow:0 8px 24px rgba(0,0,0,.08)}
-    .cert-card{background:#fff;border:1.5px solid rgba(0,0,0,.07);border-radius:12px}
-    .test-card{background:#fff;border:1.5px solid rgba(0,0,0,.07);border-radius:14px}
+    .innov-card:hover{border-color:rgba(201,151,42,.4);box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-3px)}
+    .cert-card{background:#fff;border:1.5px solid rgba(0,0,0,.07);border-radius:12px;transition:transform .25s,box-shadow .25s}
+    .cert-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+    .test-card{background:#fff;border:1.5px solid rgba(0,0,0,.07);border-radius:14px;transition:transform .25s,box-shadow .25s}
+    .test-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
 
     .footer-main{background:#EBE3D5;border-top:1px solid rgba(0,0,0,.1)}
     .footer-bottom{background:#1A1F2E}
@@ -108,88 +112,106 @@
     .star{color:#C9972A}
 
     ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#F4EFE6}::-webkit-scrollbar-thumb{background:#C9972A;border-radius:3px}
- /* ── GOLD-SILVER SHINE EFFECT ── */
-/* Black base with silver shine sweep */
 
-.mobile-menu-btn{display:none}
-.nav-links{display:flex}
-@media (max-width: 1450px){
-  .nav-links{display:none !important}
-  .mobile-menu-btn{display:flex !important}
-}
-.mobile-drawer{
-  position:fixed;top:0;right:-320px;width:300px;height:100vh;background:#fff;
-  box-shadow:-10px 0 40px rgba(0,0,0,.15);z-index:999;transition:right .3s ease;
-  padding:24px;overflow-y:auto;
-}
-.mobile-drawer.open{right:0}
-.mobile-drawer-link{
-  display:block;padding:14px 12px;color:#1A1F2E;font-weight:800;font-size:14px;
-  text-decoration:none;border-bottom:1px solid rgba(0,0,0,.06);
-}
-.mobile-drawer-link:hover{color:#C9972A}
-.mobile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:998;display:none}
-.mobile-overlay.open{display:block}
-/* ── GOLD SHINE (for headings) ── */
-.shine-gold{
-  background: linear-gradient(100deg,#C9972A 0%,#C9972A 35%,#F5F5F5 48%,#FFFFFF 52%,#E0AC30 58%,#C9972A 70%,#C9972A 100%);
-  background-size: 250% auto;
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-  animation: shineSweep 4s linear infinite;
-  font-weight: 900 !important;
-}
-@keyframes shineSweep{
-  0%{background-position:200% center}
-  100%{background-position:-200% center}
-}
+    /* ── SCROLL REVEAL ANIMATION SYSTEM ── */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.68,0,1.01), transform .7s cubic-bezier(.22,.68,0,1.01)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-scale{opacity:0;transform:scale(.94);transition:opacity .6s ease, transform .6s ease}
+    .reveal-scale.visible{opacity:1;transform:scale(1)}
+    .reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .7s ease, transform .7s ease}
+    .reveal-left.visible{opacity:1;transform:translateX(0)}
+    .reveal-right{opacity:0;transform:translateX(32px);transition:opacity .7s ease, transform .7s ease}
+    .reveal-right.visible{opacity:1;transform:translateX(0)}
 
-/* Section heading base weight boost site-wide */
-h1, h2, h3, .font-display{ 
-  font-weight: 1000 !important; 
-  letter-spacing: -0.02em;
-  -webkit-text-stroke: 0.5px currentColor;
-}
-.shine-text{
-  background: linear-gradient(
-    100deg,
-    #C9972A 0%,
-    #C9972A 35%,
-    #F5F5F5 48%,
-    #FFFFFF 52%,
-    #E0AC30 58%,
-    #C9972A 70%,
-    #C9972A 100%
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: shineSweep 4s linear infinite;
-  font-weight: 900;
-}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .hero-fade-1{animation:fadeInUp .7s ease .05s both}
+    .hero-fade-2{animation:fadeInUp .7s ease .18s both}
+    .hero-fade-3{animation:fadeInUp .7s ease .3s both}
+    .hero-fade-4{animation:fadeInUp .7s ease .42s both}
+    .hero-fade-5{animation:fadeInUp .7s ease .54s both}
 
-.shine-text-black{
-  background: linear-gradient(
-    100deg,
-    #000000 0%,
-    #000000 35%,
-    #DADADA 48%,
-    #FFFFFF 52%,
-    #C0C0C0 58%,
-    #000000 70%,
-    #000000 100%
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: shineSweep 4s linear infinite;
-  font-weight: 900;
-}
- </style>
+    @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .float-slow{animation:floatY 5s ease-in-out infinite}
+
+    .mobile-menu-btn{display:none}
+    .nav-links{display:flex}
+    @media (max-width: 1450px){
+      .nav-links{display:none !important}
+      .mobile-menu-btn{display:flex !important}
+    }
+    .mobile-drawer{
+      position:fixed;top:0;right:-320px;width:300px;height:100vh;background:#fff;
+      box-shadow:-10px 0 40px rgba(0,0,0,.15);z-index:999;transition:right .3s ease;
+      padding:24px;overflow-y:auto;
+    }
+    .mobile-drawer.open{right:0}
+    .mobile-drawer-link{
+      display:block;padding:14px 12px;color:#1A1F2E;font-weight:800;font-size:14px;
+      text-decoration:none;border-bottom:1px solid rgba(0,0,0,.06);
+    }
+    .mobile-drawer-link:hover{color:#C9972A}
+    .mobile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:998;display:none}
+    .mobile-overlay.open{display:block}
+    /* ── GOLD SHINE (for headings) ── */
+    .shine-gold{
+      background: linear-gradient(100deg,#C9972A 0%,#C9972A 35%,#F5F5F5 48%,#FFFFFF 52%,#E0AC30 58%,#C9972A 70%,#C9972A 100%);
+      background-size: 250% auto;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+      animation: shineSweep 4s linear infinite;
+      font-weight: 900 !important;
+    }
+    @keyframes shineSweep{
+      0%{background-position:200% center}
+      100%{background-position:-200% center}
+    }
+
+    /* Section heading base weight boost site-wide */
+    h1, h2, h3, .font-display{ 
+      font-weight: 1000 !important; 
+      letter-spacing: -0.02em;
+      -webkit-text-stroke: 0.5px currentColor;
+    }
+    .shine-text{
+      background: linear-gradient(
+        100deg,
+        #C9972A 0%,
+        #C9972A 35%,
+        #F5F5F5 48%,
+        #FFFFFF 52%,
+        #E0AC30 58%,
+        #C9972A 70%,
+        #C9972A 100%
+      );
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: shineSweep 4s linear infinite;
+      font-weight: 900;
+    }
+
+    .shine-text-black{
+      background: linear-gradient(
+        100deg,
+        #000000 0%,
+        #000000 35%,
+        #DADADA 48%,
+        #FFFFFF 52%,
+        #C0C0C0 58%,
+        #000000 70%,
+        #000000 100%
+      );
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: shineSweep 4s linear infinite;
+      font-weight: 900;
+    }
+  </style>
   @stack('head')
 </head>
 <body class="font-sans">
@@ -198,7 +220,7 @@ h1, h2, h3, .font-display{
 <div class="announce-bar">
   <div class="left">
     <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
-    <span>WORLDWIDE EXPORT · FIFA-GRADE MANUFACTURING</span>
+    <span>WORLDWIDE EXPORT · HANDCRAFTED LEATHER JACKETS</span>
   </div>
   <div class="right">
     <span>EN · USD</span>
@@ -208,7 +230,7 @@ h1, h2, h3, .font-display{
     </span>
     <span>
       <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-      export@prospherefootball.com
+      export@legacyleather.com
     </span>
   </div>
 </div>
@@ -217,15 +239,15 @@ h1, h2, h3, .font-display{
 <nav class="nav-main">
   <div class="nav-inner">
     <a href="{{ route('home') }}" class="logo-wrap">
-      <div class="logo-icon"><span>P</span></div>
+      <div class="logo-icon"><span>L</span></div>
       <div class="logo-text">
-        <div class="line1">PROSPHERE <span class="gold">FOOTBALL</span></div>
+        <div class="line1">LEGACY <span class="gold">LEATHER</span></div>
         <div class="line2">Global Custom Manufacturing</div>
       </div>
     </a>
     <div class="nav-links">
       <a href="{{ route('home') }}"            class="nav-link">Home</a>
-      <a href="{{ route('designer') }}"        class="nav-link">Designer</a>
+      <a href="{{ route('inspiration') }}"        class="nav-link">Inspiration</a>
       <a href="{{ route('manufacturing') }}"   class="nav-link">Manufacturing</a>
       <a href="{{ route('oem') }}"             class="nav-link">OEM</a>
       <a href="{{ route('industries') }}"      class="nav-link">Industries</a>
@@ -256,7 +278,7 @@ h1, h2, h3, .font-display{
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </button>
         <div id="search-box" class="hidden absolute right-0 top-10 bg-white border border-[#E7E9ED] rounded-lg shadow-lg p-2 z-50">
-            <input type="text" placeholder="Search footballs..." class="w-56 px-3 py-2 text-sm border border-[#E7E9ED] rounded outline-none focus:border-[#D9A441]" onkeydown="if(event.key==='Enter'){window.location.href='/gallery?search='+encodeURIComponent(this.value)}"/>
+            <input type="text" placeholder="Search jackets..." class="w-56 px-3 py-2 text-sm border border-[#E7E9ED] rounded outline-none focus:border-[#D9A441]" onkeydown="if(event.key==='Enter'){window.location.href='/gallery?search='+encodeURIComponent(this.value)}"/>
         </div>
     </div>
 
@@ -277,7 +299,7 @@ h1, h2, h3, .font-display{
     </button>
   </div>
   <a href="{{ route('home') }}" class="mobile-drawer-link">Home</a>
-  <a href="{{ route('designer') }}" class="mobile-drawer-link">Designer</a>
+  <a href="{{ route('inspiration') }}" class="mobile-drawer-link">Inspiration</a>
   <a href="{{ route('manufacturing') }}" class="mobile-drawer-link">Manufacturing</a>
   <a href="{{ route('oem') }}" class="mobile-drawer-link">OEM</a>
   <a href="{{ route('industries') }}" class="mobile-drawer-link">Industries</a>
@@ -332,11 +354,12 @@ h1, h2, h3, .font-display{
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs font-black text-navy/50 uppercase tracking-wider mb-1.5">Ball Type</label>
-          <select name="ball_type" class="w-full border-2 border-gray-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold font-medium">
+          <label class="block text-xs font-black text-navy/50 uppercase tracking-wider mb-1.5">Product Type</label>
+          <select name="product_type" class="w-full border-2 border-gray-100 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold font-medium">
             <option value="">Select type</option>
-            <option>Match Ball</option><option>Training Ball</option><option>Club Edition</option>
-            <option>OEM Custom</option><option>Futsal</option><option>Promotional</option>
+            <option>Classic Leather Jacket</option>
+            <option>Designer Collection</option>
+            <option>Custom OEM</option>
           </select>
         </div>
         <div>
@@ -359,10 +382,12 @@ h1, h2, h3, .font-display{
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
       <div>
         <div class="flex items-center gap-3 mb-5">
-          <div class="w-9 h-9 bg-navy rounded-lg flex items-center justify-center"><span class="text-gold font-display font-black text-base">P</span></div>
-          <div class="font-display font-black text-navy text-base">PROSPHERE <span class="text-gold">FOOTBALL</span></div>
+          <div class="w-9 h-9 bg-navy rounded-lg flex items-center justify-center"><span class="text-gold font-display font-black text-base">L</span></div>
+          <div class="font-display font-black text-navy text-base">LEGACY <span class="text-gold">LEATHER</span></div>
         </div>
-        <p class="text-sm text-navy/60 font-medium leading-relaxed mb-5">We manufacture custom football solutions for clubs, academies, sports brands, distributors, and international buyers across 40+ countries.</p>
+        <p class="text-sm text-navy/60 font-medium leading-relaxed mb-5">
+We manufacture premium genuine leather jackets for fashion brands, wholesalers, retailers, distributors, and private label clients across 50+ countries.
+</p>
         <div class="flex gap-2">
           <a href="#" class="w-9 h-9 rounded-full bg-navy/8 hover:bg-gold flex items-center justify-center transition-colors group" aria-label="Instagram">
             <svg class="w-4 h-4 text-navy group-hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
@@ -384,7 +409,7 @@ h1, h2, h3, .font-display{
           @foreach([
     ['Brand Story','brand-story'],
     ['Manufacturing','manufacturing'],
-    ['Innovation Lab','innovation'],
+    ['Explore Our Brand','inspiration'],
     ['Certifications','certifications'],
     ['Global Projects','global-projects']
 ] as [$label,$route])
@@ -395,7 +420,7 @@ h1, h2, h3, .font-display{
       <div>
         <h4 class="font-display font-black text-navy text-sm uppercase tracking-wider mb-4">Business</h4>
         <ul class="space-y-2.5">
-          @foreach([['Custom Designer','designer'],['OEM & Private Label','oem'],['Industry Solutions','industries'],['Distributors Portal','distributors.index'],['Compare Footballs','compare.index']] as [$label,$route])
+          @foreach([['Inspiration','inspiration'],['OEM & Private Label','oem'],['Industry Solutions','industries'],['Distributors Portal','distributors.index'],['Compare Jackets','compare.index']] as [$label,$route])
           <li><a href="{{ route($route) }}" class="text-sm text-navy/60 hover:text-gold transition-colors font-medium">{{ $label }}</a></li>
           @endforeach
         </ul>
@@ -403,16 +428,16 @@ h1, h2, h3, .font-display{
       <div>
         <h4 class="font-display font-black text-navy text-sm uppercase tracking-wider mb-4">Global Office</h4>
         <address class="not-italic space-y-3 text-sm text-navy/60">
-          <div class="flex items-start gap-2"><svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span class="font-medium">Prosphere Industrial Park,<br/>Sialkot, Pakistan</span></div>
+          <div class="flex items-start gap-2"><svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span class="font-medium"> Legacy Leather Industrial Park,<br/>Sialkot, Pakistan</span></div>
           <div class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><a href="tel:+925230000000" class="hover:text-gold transition-colors font-medium">+92 52 300 0000</a></div>
-          <div class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><a href="mailto:sales@prospherefootball.com" class="hover:text-gold transition-colors font-medium">sales@prospherefootball.com</a></div>
+          <div class="flex items-center gap-2"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><a href="mailto:sales@legacyleather.com" class="hover:text-gold transition-colors font-medium">sales@legacyleather.com</a></div>
         </address>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
     <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="text-xs text-white/40 font-medium">© {{ date('Y') }} Prosphere Football. All rights reserved.</p>
+      <p class="text-xs text-white/40 font-medium">© {{ date('Y') }} Legacy Leather. All rights reserved.</p>
       <div class="flex gap-5">
         <a href="#" class="text-xs text-white/40 hover:text-white/70 transition-colors font-medium">Privacy Policy</a>
         <a href="#" class="text-xs text-white/40 hover:text-white/70 transition-colors font-medium">Product Standards</a>
@@ -427,6 +452,34 @@ h1, h2, h3, .font-display{
   document.getElementById('quote-modal').classList.remove('hidden');
   @endif
   document.getElementById('quote-modal').addEventListener('click',function(e){if(e.target===this)this.classList.add('hidden')});
+
+  // ── SITE-WIDE SCROLL REVEAL ──
+  // Auto-tags common card/section classes with .reveal so every page gets
+  // consistent scroll-in animation without needing manual markup everywhere.
+  document.addEventListener('DOMContentLoaded', function () {
+    const autoTagSelectors = [
+      '.stat-card', '.cat-card', '.prod-card', '.innov-card',
+      '.cert-card', '.test-card', '.process-step'
+    ];
+    document.querySelectorAll(autoTagSelectors.join(',')).forEach(el => {
+      if (!el.classList.contains('reveal') && !el.classList.contains('reveal-left') && !el.classList.contains('reveal-right') && !el.classList.contains('reveal-scale')) {
+        el.classList.add('reveal');
+      }
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 40);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+      revealObserver.observe(el);
+    });
+  });
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>About ProSphere — Sialkot-stitched. Designed by you.</title>
+<title>About Legacy Leather — Sialkot-stitched. Designed by you.</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -66,22 +66,39 @@
   .cart-badge{position:absolute;top:-4px;right:-4px;width:17px;height:17px;background:#C9972A;border-radius:50%;color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif}
   .cart-label{font-size:13px;font-weight:600;color:#1A1F2E;font-family:'DM Sans',sans-serif}
 
-  /* ── 360° ROTATING BALL ─────────────────────────────── */
-  .ball-stage{width:280px;height:280px;display:flex;align-items:center;justify-content:center;perspective:900px;cursor:grab;user-select:none;flex-shrink:0}
-  .ball-stage:active{cursor:grabbing}
-  .ball-3d{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin360 9s linear infinite;will-change:transform}
-  .ball-3d.paused{animation-play-state:paused}
-  .ball-3d.dragging{animation:none!important}
-  .ball-3d img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block;filter:drop-shadow(0 24px 48px rgba(0,0,0,.18)) drop-shadow(0 4px 12px rgba(0,0,0,.12))}
-  @keyframes spin360{
-    0%  {transform:rotateY(0deg)   rotateX(6deg)}
-    25% {transform:rotateY(90deg)  rotateX(4deg)}
-    50% {transform:rotateY(180deg) rotateX(6deg)}
-    75% {transform:rotateY(270deg) rotateX(4deg)}
-    100%{transform:rotateY(360deg) rotateX(6deg)}
+  /* ── STATIC JACKET SHOWCASE TEMPLATE (replaces 360° rotation) ── */
+  .showcase-stage{width:280px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .showcase-card{
+    position:relative;background:#fff;border-radius:22px;padding:28px;
+    box-shadow:0 20px 50px rgba(0,0,0,.1);border:1px solid rgba(0,0,0,.06);
+    width:340px;min-height:340px;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;transition:transform .4s ease,box-shadow .4s ease;
   }
+  .showcase-card:hover{transform:translateY(-6px);box-shadow:0 28px 64px rgba(0,0,0,.14)}
+  .showcase-card::before,.showcase-card::after{
+    content:'';position:absolute;width:36px;height:36px;border:2px solid rgba(201,151,42,.35);
+    pointer-events:none;
+  }
+  .showcase-card::before{top:14px;left:14px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+  .showcase-card::after{bottom:14px;right:14px;border-left:none;border-top:none;border-radius:0 0 6px 0}
+  .showcase-img-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;animation:floatGentle 5s ease-in-out infinite}
+  .showcase-img-wrap img{max-width:100%;max-height:280px;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.16));transition:transform .4s ease}
+  .showcase-card:hover .showcase-img-wrap img{transform:scale(1.04) rotate(-1deg)}
+  .showcase-badge{
+    position:absolute;top:20px;right:20px;background:linear-gradient(135deg,#C9972A,#E0AC30);
+    color:#fff;font-family:'DM Sans',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.08em;
+    text-transform:uppercase;padding:6px 12px;border-radius:100px;box-shadow:0 6px 16px rgba(201,151,42,.35);
+    animation:badgePulse 2.6s ease-in-out infinite;
+  }
+  .showcase-caption{
+    position:absolute;bottom:16px;left:20px;right:20px;text-align:center;
+    font-family:'DM Sans',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:rgba(26,31,46,.35);
+  }
+  @keyframes floatGentle{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 
-  /* IMAGE CARD */
+  /* IMAGE CARD (kept for legacy reference, unused now) */
   .img-card{background:#fff;border-radius:18px;padding:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.06);width:340px;min-height:340px;flex-shrink:0}
 
   /* EYEBROW */
@@ -92,33 +109,233 @@
   .promise-dot{width:5px;height:5px;border-radius:50%;background:#C9972A;margin-top:8px;flex-shrink:0}
 
   /* STAT CARD */
-  .stat-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:14px;padding:28px 24px;flex:1;min-width:200px;transition:box-shadow .2s}
-  .stat-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.09)}
+  .stat-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:14px;padding:28px 24px;flex:1;min-width:200px;transition:box-shadow .2s,transform .2s}
+  .stat-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.09);transform:translateY(-3px)}
   .stat-icon{width:40px;height:40px;border-radius:10px;background:rgba(201,151,42,.1);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
   .stat-icon svg{width:20px;height:20px;color:#C9972A;stroke:#C9972A}
 
   /* CTA BTN */
-  .btn-dark{background:#1A1F2E;color:#fff;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;padding:13px 28px;display:inline-flex;align-items:center;gap:8px;transition:background .15s;text-decoration:none}
-  .btn-dark:hover{background:#252D48}
+  .btn-dark{background:#1A1F2E;color:#fff;border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;padding:13px 28px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,transform .15s;text-decoration:none}
+  .btn-dark:hover{background:#252D48;transform:translateY(-2px)}
 
   /* FOOTER */
   footer{background:#1A1F2E}
-  .soc-btn{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;transition:background .15s;color:rgba(255,255,255,.4);text-decoration:none}
-  .soc-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+  .soc-btn{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;transition:background .15s,transform .15s;color:rgba(255,255,255,.4);text-decoration:none}
+  .soc-btn:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateY(-2px)}
   .soc-btn svg{width:14px;height:14px}
 
   ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#F4EFE6}::-webkit-scrollbar-thumb{background:#C9972A;border-radius:3px}
+
+  /* ── SITE-WIDE SCROLL REVEAL ANIMATION ── */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.68,0,1.01),transform .7s cubic-bezier(.22,.68,0,1.01)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+  .reveal-left.visible{opacity:1;transform:translateX(0)}
+  .reveal-right{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+  .reveal-right.visible{opacity:1;transform:translateX(0)}
+  .reveal-scale{opacity:0;transform:scale(.94);transition:opacity .6s ease,transform .6s ease}
+  .reveal-scale.visible{opacity:1;transform:scale(1)}
+
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .hero-fade-1{animation:fadeInUp .7s ease .05s both}
+  .hero-fade-2{animation:fadeInUp .7s ease .18s both}
+  .hero-fade-3{animation:fadeInUp .7s ease .3s both}
+/* ================================
+   PREMIUM BRAND HEADING
+================================ */
+.premium-heading{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:80px;
+    line-height: 1.22;
+padding-bottom: 15px;
+overflow: visible;
+    letter-spacing:-0.04em;
+}
+
+.gold-text,
+.black-text{
+    position:relative;
+    display:inline-block;
+    overflow:hidden;
+}
+
+/* GOLD LINE */
+.gold-text{
+    color:#C9972A;
+    background:linear-gradient(
+        120deg,
+        #C9972A 0%,
+        #E0AC30 35%,
+        #C9972A 45%,
+        #F2F2F2 50%,
+        #C9972A 55%,
+        #E0AC30 70%,
+        #C9972A 100%
+    );
+    background-size:250% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:goldShine 3.5s linear infinite;
+}
+
+/* BLACK LINE */
+.black-text{
+    color:#1A1F2E !important;
+    background:linear-gradient(
+        120deg,
+        #1A1F2E 0%,
+        #1A1F2E 38%,
+        #E5E5E5 50%,
+        #1A1F2E 62%,
+        #1A1F2E 100%
+    );
+    background-size:250% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:blackShine 3.5s linear infinite;
+    margin-top: -15px;
+line-height: 1.18;
+padding-bottom: 8px;
+}
+
+@keyframes goldShine{
+    0%{background-position:200% 0}
+    100%{background-position:-100% 0}
+}
+
+@keyframes blackShine{
+    0%{background-position:200% 0}
+    100%{background-position:-100% 0}
+}
+
+
+/* ================================
+   WHY BRANDS CHOOSE LEGACY LEATHER
+================================ */
+.why-legacy{
+    margin-top:55px;
+}
+
+.why-title{
+    font-family:'DM Sans',sans-serif;
+    font-size:22px;
+    font-weight:900;
+    color:#1A1F2E;
+    margin-bottom:20px;
+}
+
+.why-title span{
+    color:#C9972A;
+}
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    max-width:720px;
+}
+
+.why-card{
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid rgba(201,151,42,.16);
+    border-radius:14px;
+    padding:20px;
+    transition:all .35s ease;
+}
+
+.why-card:hover{
+    transform:translateY(-6px);
+    border-color:#C9972A;
+    box-shadow:0 14px 35px rgba(201,151,42,.15);
+}
+
+.why-card::after{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:55%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(220,220,220,.75),
+        transparent
+    );
+    transform:skewX(-20deg);
+    transition:.7s;
+}
+
+.why-card:hover::after{
+    left:140%;
+}
+
+.why-icon{
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    background:rgba(201,151,42,.1);
+    color:#C9972A;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:12px;
+}
+
+.why-icon svg{
+    width:18px;
+    height:18px;
+}
+
+.why-card h4{
+    font-family:'DM Sans',sans-serif;
+    font-size:14px;
+    font-weight:900;
+    color:#1A1F2E;
+    margin-bottom:5px;
+}
+
+.why-card p{
+    font-size:11px;
+    color:#777;
+    line-height:1.6;
+}
+
+@media(max-width:900px){
+    .premium-heading{
+        font-size:52px;
+    }
+
+    .why-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .premium-heading{
+        font-size:40px;
+    }
+
+    .why-grid{
+        grid-template-columns:1fr;
+    }
+}
 </style>
 </head>
 <body>
 
 {{-- ANNOUNCE --}}
 <div class="announce">
-  <span class="left">WORLDWIDE EXPORT · FIFA-GRADE MANUFACTURING</span>
+  <span class="left">WORLDWIDE EXPORT · PREMIUM LEATHER CRAFTSMANSHIP</span>
   <div class="right">
     <span>EN · USD</span>
     <span>+92 300 000 0000</span>
-    <span>export@prospherefootball.com</span>
+    <span>export@legacyleather.com</span>
   </div>
 </div>
 
@@ -126,16 +343,16 @@
 <header class="topbar">
   <div class="nav-inner">
     <a href="/" class="logo-wrap">
-      <div class="logo-icon"><span>P</span></div>
+      <div class="logo-icon"><span>L</span></div>
       <div class="logo-text">
-        <div class="t1">PROSPHERE <span class="g">FOOTBALL</span></div>
+        <div class="t1">LEGACY <span class="g">LEATHER</span></div>
         <div class="t2">Global Custom Manufacturing</div>
       </div>
     </a>
 
     <nav class="nav-links hidden lg:flex">
       <a href="/"              class="nav-link">Home</a>
-      <a href="/designer"    class="nav-link">Designer</a>
+      <a href="/inspiration"    class="nav-link">Inspiration</a>
       <a href="/manufacturing" class="nav-link">Manufacturing</a>
       <a href="/oem"           class="nav-link">OEM</a>
       <a href="/industry-solutions" class="nav-link">Industries</a>
@@ -168,54 +385,85 @@
 <main>
   <div style="max-width:1280px;margin:0 auto;padding:64px 24px">
 
-    {{-- HERO ROW: Text left, rotating ball right --}}
+    {{-- HERO ROW: Text left, jacket showcase right --}}
     <div style="display:grid;grid-template-columns:1fr auto;gap:64px;align-items:flex-start;margin-bottom:56px"
          class="lg:grid">
 
       {{-- LEFT: Text --}}
       <div>
         {{-- Eyebrow --}}
-        <p class="eyebrow" style="margin-bottom:16px;">About Us</p>
+        <p class="eyebrow hero-fade-1" style="margin-bottom:16px;">About Us</p>
 
-        {{-- Main heading — same font size as screenshot --}}
-        <h1 style="
-font-family:'Manrope',sans-serif;
-font-weight:800;
-font-size:80px;
-line-height:1.05;
-color:#1B2035;">
-          Hand-stitched in Sialkot.
-      <h1 style="
-font-family:'Manrope',sans-serif;
-font-weight:800;
-font-size:80px;
-line-height:1.05;
-color:#1B2035;">
-          Designed by you.
-        </h1>
+        <h6 class="premium-heading hero-fade-2">
+    <span class="gold-text">Hand-stitched in Sialkot.</span><br/>
+    <span class="black-text">Designed by you.</span>
+</h6>
 
         {{-- Story paragraphs --}}
-        <p style="font-size:14px;color:#555;line-height:1.75;margin-bottom:20px;max-width:600px;">
-          ProSphere was born in 1998 inside a small Sialkot workshop —
-          the same city that hand-stitches roughly 70% of the world's
-          footballs. We grew up around craftsmen who could pattern,
-          stitch and finish a tournament-grade ball before lunch.
+        <p class="hero-fade-3" style="font-size:14px;color:#555;line-height:1.75;margin-bottom:20px;max-width:600px;">
+          Legacy Leather was born in 1998 inside a small Sialkot workshop —
+          a city renowned worldwide for master leathercraft and hand-stitching
+          traditions passed down through generations of artisans.
         </p>
-        <p style="font-size:14px;color:#555;line-height:1.75;margin-bottom:20px;max-width:600px;">
+        <p class="reveal" style="font-size:14px;color:#555;line-height:1.75;margin-bottom:20px;max-width:600px;">
           What we couldn't find was a brand that gave that craft directly to
-          the people who use it: clubs, schools, parents, weekend players.
-          So we built KickCraft — a digital storefront with a live 3D
+          the people who use it: retailers, boutiques, brands, everyday customers.
+          So we built this storefront — a digital storefront with a live
           customizer, paired with a real workshop that still uses needles,
           thread and human hands.
         </p>
-        <p style="font-size:14px;color:#555;line-height:1.75;margin-bottom:40px;max-width:600px;">
-          Every ball ships with our 2-year quality guarantee and a story of
-          the artisan who made it. We believe great football starts with a
-          great ball, and a great ball is a tool that feels personal.
+        <p class="reveal" style="font-size:14px;color:#555;line-height:1.75;margin-bottom:40px;max-width:600px;">
+          Every jacket ships with our 2-year quality guarantee and a story of
+          the artisan who made it. We believe great style starts with a
+          great jacket, and a great jacket is a piece that feels personal.
         </p>
+        <!-- WHY BRANDS CHOOSE LEGACY LEATHER -->
+<div class="why-legacy reveal">
+
+    <div class="why-title">
+        Why Brands Choose <span>Legacy Leather</span>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <div class="why-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1L12 3z"/>
+                </svg>
+            </div>
+            <h4>Premium Craftsmanship</h4>
+            <p>Hand-finished jackets crafted with attention to every detail.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" stroke-width="2"/>
+                    <path stroke-width="2" stroke-linecap="round" d="M8 12l2.5 2.5L16 9"/>
+                </svg>
+            </div>
+            <h4>Built To Last</h4>
+            <p>Quality materials and construction designed for years of wear.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" stroke-width="2"/>
+                    <path stroke-width="2" d="M12 7v5l3 2"/>
+                </svg>
+            </div>
+            <h4>Reliable Production</h4>
+            <p>Consistent production for brands, retailers and private labels.</p>
+        </div>
+
+    </div>
+</div>
 
         {{-- Our Promise --}}
-        <h6 style="
+        <h6 class="reveal" style="
 font-family:'Manrope',sans-serif;
 font-weight:800;
 font-size:80px;
@@ -225,37 +473,39 @@ color:#1B2035;">
         </h6>
         <div style="margin-bottom:36px;">
           @foreach([
-            'FIFA-quality materials on every ball, every order.',
-            'Sublimation printing that won\'t fade after a season in the rain.',
+            'Full-grain leather on every jacket, every order.',
+            'Embossed branding and stitching that won\'t fade after years of wear.',
             'Free digital design proof within 24 hours.',
             'A real human on WhatsApp when something goes wrong.',
           ] as $promise)
-          <div class="promise-item">
+          <div class="promise-item reveal">
             <span style="color:#555;font-size:14px;">• {{ $promise }}</span>
           </div>
           @endforeach
         </div>
 
         {{-- CTA Button --}}
-        <a href="/customizer" class="btn-dark">
-          Try the customizer
+        <a href="/gallery" class="btn-dark reveal">
+          Explore Our Craft
         </a>
       </div>
 
-      {{-- RIGHT: 360° Rotating Ball --}}
-      <div class="hidden lg:flex" style="align-items:flex-start;padding-top:60px">
-        <div class="img-card">
-          <div class="ball-stage" id="ball-stage">
-            <div class="ball-3d" id="ball-3d">
-              <img src="{{ asset('images/b05.jpg') }}"
-                   alt="ProSphere Football"
-                   id="ball-img"
-                   onerror="this.onerror=null;this.style.display='none';document.getElementById('ball-fallback').style.display='flex'"/>
-              <div id="ball-fallback"
+      {{-- RIGHT: Static Jacket Showcase --}}
+      <div class="hidden lg:flex reveal-right" style="align-items:flex-start;padding-top:60px">
+        <div class="showcase-stage">
+          <div class="showcase-card">
+            <span class="showcase-badge">Since 1998</span>
+            <div class="showcase-img-wrap">
+              <img src="{{ asset('images/factoryjacket9.jpg') }}"
+                   alt="Legacy Leather Jacket"
+                   id="showcase-img"
+                   onerror="this.onerror=null;this.style.display='none';document.getElementById('showcase-fallback').style.display='flex'"/>
+              <div id="showcase-fallback"
                    style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:120px">
-                ⚽
+                🧥
               </div>
             </div>
+            <span class="showcase-caption">Hand-stitched · Sialkot</span>
           </div>
         </div>
       </div>
@@ -266,7 +516,7 @@ color:#1B2035;">
     <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px">
       @if($stats->count() > 0)
         @foreach($stats as $stat)
-        <div class="stat-card">
+        <div class="stat-card reveal">
           <div class="stat-icon">
             @switch($stat->icon)
               @case('briefcase')
@@ -298,10 +548,10 @@ color:#1B2035;">
         @foreach([
           ['value'=>'12 yrs', 'label'=>'MANUFACTURING',     'icon'=>'briefcase'],
           ['value'=>'42',     'label'=>'COUNTRIES SHIPPED',  'icon'=>'globe'],
-          ['value'=>'800+',   'label'=>'ACTIVE CLUBS',       'icon'=>'users'],
+          ['value'=>'800+',   'label'=>'ACTIVE RETAILERS',   'icon'=>'users'],
           ['value'=>'ISO 9001','label'=>'CERTIFIED',         'icon'=>'award'],
         ] as $s)
-        <div class="stat-card">
+        <div class="stat-card reveal">
           <div class="stat-icon">
             @if($s['icon']==='briefcase')
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -334,15 +584,15 @@ color:#1B2035;">
       <div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
           <div style="width:38px;height:38px;background:rgba(255,255,255,.1);border-radius:9px;display:flex;align-items:center;justify-content:center">
-            <span style="color:#C9972A;font-family:'DM Sans',sans-serif;font-weight:900;font-size:17px">P</span>
+            <span style="color:#C9972A;font-family:'DM Sans',sans-serif;font-weight:900;font-size:17px">L</span>
           </div>
           <div>
-            <span style="font-family:'DM Sans',sans-serif;font-weight:900;font-size:15px;color:#fff">PROSPHERE </span>
-            <span style="font-family:'DM Sans',sans-serif;font-weight:900;font-size:15px;color:#C9972A">FOOTBALL</span>
+            <span style="font-family:'DM Sans',sans-serif;font-weight:900;font-size:15px;color:#fff">LEGACY </span>
+            <span style="font-family:'DM Sans',sans-serif;font-weight:900;font-size:15px;color:#C9972A">LEATHER</span>
           </div>
         </div>
         <p style="color:rgba(255,255,255,.4);font-size:13px;line-height:1.75;margin-bottom:20px;max-width:320px">
-          We manufacture custom football solutions for clubs, academies, sports brands, distributors, and international buyers worldwide. OEM, private label and bulk production across 40+ countries.
+          We craft custom leather jacket solutions for retailers, boutiques, fashion brands, distributors, and international buyers worldwide. OEM, private label and bulk production across 40+ countries.
         </p>
         <div style="display:flex;gap:8px">
           @foreach([
@@ -367,7 +617,7 @@ color:#1B2035;">
           @foreach([
   ['Brand Story', 'brand-story'],
   ['Manufacturing', 'manufacturing'],
-  ['Innovation Lab', 'innovation'],
+  ['Explore Our Brand', 'inspiration'],
   ['Certifications', 'certifications'],
   ['Global Projects', 'global-projects'],
 ] as $item)
@@ -381,11 +631,11 @@ color:#1B2035;">
         <h4 style="font-family:'DM Sans',sans-serif;font-weight:800;color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px">BUSINESS</h4>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
           @foreach([
-  ['Custom Designer','designer'],
+  ['Inspiration','inspiration'],
   ['OEM & Private Label', 'oem'],
   ['Industry Solutions', 'industry-solutions'],
   ['Distributor Portal', 'distributors'],
-  ['Compare Footballs', 'compare'],
+  ['Compare Jackets', 'compare'],
 ] as $item)
 <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
 @endforeach
@@ -398,7 +648,7 @@ color:#1B2035;">
         <div style="display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;align-items:flex-start;gap:8px">
             <svg style="width:16px;height:16px;color:#C9972A;stroke:#C9972A;flex-shrink:0;margin-top:2px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span style="color:rgba(255,255,255,.4);font-size:13px;line-height:1.6;font-weight:500">Prosphere Industrial Park,<br/>Sialkot, Pakistan</span>
+            <span style="color:rgba(255,255,255,.4);font-size:13px;line-height:1.6;font-weight:500">Legacy Leather Industrial Park,<br/>Sialkot, Pakistan</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <svg style="width:16px;height:16px;color:#C9972A;stroke:#C9972A;flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
@@ -406,7 +656,7 @@ color:#1B2035;">
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <svg style="width:16px;height:16px;color:#C9972A;stroke:#C9972A;flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            <a href="mailto:export@prospherefootball.com" style="color:rgba(255,255,255,.4);font-size:13px;text-decoration:none;font-weight:500">export@prospherefootball.com</a>
+            <a href="mailto:export@legacyleather.com" style="color:rgba(255,255,255,.4);font-size:13px;text-decoration:none;font-weight:500">export@legacyleather.com</a>
           </div>
         </div>
       </div>
@@ -414,103 +664,27 @@ color:#1B2035;">
 
     {{-- Footer bottom --}}
     <div style="border-top:1px solid rgba(255,255,255,.08);padding:16px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-      <p style="color:rgba(255,255,255,.3);font-size:12px;font-weight:500">© {{ date('Y') }} Prosphere Football. All rights reserved.</p>
+      <p style="color:rgba(255,255,255,.3);font-size:12px;font-weight:500">© {{ date('Y') }} Legacy Leather. All rights reserved.</p>
       <p style="color:rgba(255,255,255,.3);font-size:12px;font-weight:500">Crafted in Sialkot · Trusted Worldwide</p>
     </div>
   </div>
 </footer>
 
 {{-- ═══════════════════════════════════
-  360° DRAG ROTATION JAVASCRIPT
+  SCROLL REVEAL JAVASCRIPT
 ═══════════════════════════════════ --}}
 <script>
-const stage  = document.getElementById('ball-stage');
-const ball   = document.getElementById('ball-3d');
-let isDragging = false, startX = 0, startY = 0;
-let rotY = 0, rotX = 6;
-
-// Pause auto-spin on drag, resume after
-stage.addEventListener('mousedown', e => {
-  isDragging = true;
-  startX = e.clientX;
-  startY = e.clientY;
-  ball.classList.add('dragging');
-  // Capture current rotation from CSS animation
-  const matrix = new WebKitCSSMatrix(window.getComputedStyle(ball).transform);
-  rotY = Math.atan2(matrix.m13, matrix.m33) * (180 / Math.PI);
-  rotX = Math.atan2(-matrix.m23, Math.sqrt(matrix.m21 ** 2 + matrix.m22 ** 2)) * (180 / Math.PI);
-  ball.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
-  e.preventDefault();
-});
-
-stage.addEventListener('touchstart', e => {
-  isDragging = true;
-  startX = e.touches[0].clientX;
-  startY = e.touches[0].clientY;
-  ball.classList.add('dragging');
-  e.preventDefault();
-}, { passive: false });
-
-window.addEventListener('mousemove', e => {
-  if (!isDragging) return;
-  const dx = e.clientX - startX;
-  const dy = e.clientY - startY;
-  startX = e.clientX;
-  startY = e.clientY;
-  rotY += dx * 0.65;
-  rotX -= dy * 0.35;
-  rotX = Math.max(-30, Math.min(30, rotX));
-  ball.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
-});
-
-window.addEventListener('touchmove', e => {
-  if (!isDragging) return;
-  const dx = e.touches[0].clientX - startX;
-  const dy = e.touches[0].clientY - startY;
-  startX = e.touches[0].clientX;
-  startY = e.touches[0].clientY;
-  rotY += dx * 0.65;
-  rotX -= dy * 0.35;
-  rotX = Math.max(-30, Math.min(30, rotX));
-  ball.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
-}, { passive: true });
-
-window.addEventListener('mouseup', () => {
-  if (!isDragging) return;
-  isDragging = false;
-  // Resume auto-spin after 2s of no drag
-  clearTimeout(window._resumeAnim);
-  window._resumeAnim = setTimeout(() => {
-    ball.style.transform = '';
-    ball.classList.remove('dragging');
-  }, 2000);
-});
-
-window.addEventListener('touchend', () => {
-  if (!isDragging) return;
-  isDragging = false;
-  clearTimeout(window._resumeAnim);
-  window._resumeAnim = setTimeout(() => {
-    ball.style.transform = '';
-    ball.classList.remove('dragging');
-  }, 2000);
-});
-
-// Scroll reveal for stat cards
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.stat-card').forEach((el, i) => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(16px)';
-  el.style.transition = `opacity .5s ease ${i * 0.1}s, transform .5s ease ${i * 0.1}s`;
-  obs.observe(el);
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+  revealObserver.observe(el);
 });
 </script>
 </body>

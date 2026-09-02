@@ -1,4 +1,5 @@
 <?php
+
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
@@ -14,32 +15,43 @@ class DashboardDemoSeeder extends Seeder
 {
     public function run(): void
     {
-        // Test user bana rahe hain (ya existing use karenge)
+        // Demo Customer
         $user = User::firstOrCreate(
-            ['email' => 'ahmed@example.com'],
+            ['email' => 'customer@legacyleather.com'],
             [
-                'name' => 'Ahmed Raza',
+                'name'     => 'Sana Khan',
                 'password' => Hash::make('password123'),
             ]
         );
 
-        // ── ORDERS ──────────────────────────────
+        // If the user already existed (e.g. from an earlier seed run with the
+        // old hardcoded name), make sure the name stays in sync on re-seed.
+        if ($user->name !== 'Sana Khan') {
+            $user->update(['name' => 'Sana Khan']);
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Orders
+        |--------------------------------------------------------------------------
+        */
+
         GalleryOrder::where('user_id', $user->id)->delete();
 
         $order1 = GalleryOrder::create([
             'user_id'      => $user->id,
-            'order_number' => 'KC-A9F2J',
-            'session_id'   => 'demo_session_1',
+            'order_number' => 'LL-A9F2J',
+            'session_id'   => 'legacy_session_1',
             'email'        => $user->email,
             'phone'        => '+92 300 0000000',
-            'first_name'   => 'Ahmed',
-            'last_name'    => 'Raza',
-            'address'      => '123 Athlete St',
+            'first_name'   => 'Sana',
+            'last_name'    => 'Khan',
+            'address'      => '45 Liberty Market',
             'city'         => 'Lahore',
             'state'        => 'Punjab',
             'zip'          => '54000',
-            'subtotal'     => 318,
-            'total'        => 318,
+            'subtotal'     => 899,
+            'total'        => 899,
             'status'       => 'delivered',
             'created_at'   => '2026-05-28',
             'updated_at'   => '2026-05-28',
@@ -47,18 +59,18 @@ class DashboardDemoSeeder extends Seeder
 
         $order2 = GalleryOrder::create([
             'user_id'      => $user->id,
-            'order_number' => 'KC-B7A63',
-            'session_id'   => 'demo_session_2',
+            'order_number' => 'LL-B7A63',
+            'session_id'   => 'legacy_session_2',
             'email'        => $user->email,
             'phone'        => '+92 300 0000000',
-            'first_name'   => 'Ahmed',
-            'last_name'    => 'Raza',
-            'address'      => '123 Athlete St',
+            'first_name'   => 'Sana',
+            'last_name'    => 'Khan',
+            'address'      => '45 Liberty Market',
             'city'         => 'Lahore',
             'state'        => 'Punjab',
             'zip'          => '54000',
-            'subtotal'     => 1240,
-            'total'        => 1240,
+            'subtotal'     => 1799,
+            'total'        => 1799,
             'status'       => 'in_production',
             'created_at'   => '2026-04-11',
             'updated_at'   => '2026-04-11',
@@ -66,54 +78,148 @@ class DashboardDemoSeeder extends Seeder
 
         $order3 = GalleryOrder::create([
             'user_id'      => $user->id,
-            'order_number' => 'KC-A2X94',
-            'session_id'   => 'demo_session_3',
+            'order_number' => 'LL-C2X94',
+            'session_id'   => 'legacy_session_3',
             'email'        => $user->email,
             'phone'        => '+92 300 0000000',
-            'first_name'   => 'Ahmed',
-            'last_name'    => 'Raza',
-            'address'      => '123 Athlete St',
+            'first_name'   => 'Sana',
+            'last_name'    => 'Khan',
+            'address'      => '45 Liberty Market',
             'city'         => 'Lahore',
             'state'        => 'Punjab',
             'zip'          => '54000',
-            'subtotal'     => 79,
-            'total'        => 79,
+            'subtotal'     => 649,
+            'total'        => 649,
             'status'       => 'delivered',
             'created_at'   => '2026-02-02',
             'updated_at'   => '2026-02-02',
         ]);
 
-        // Pehle 3 products lete hain order items ke liye
+        /*
+        |--------------------------------------------------------------------------
+        | Order Items
+        |--------------------------------------------------------------------------
+        */
+
+        GalleryOrderItem::whereIn('gallery_order_id', [
+            $order1->id,
+            $order2->id,
+            $order3->id
+        ])->delete();
+
         $products = GalleryProduct::take(6)->get();
 
         if ($products->count() >= 6) {
+
             GalleryOrderItem::insert([
-                ['gallery_order_id'=>$order1->id,'gallery_product_id'=>$products[0]->id,'product_name'=>$products[0]->name,'quantity'=>4,'unit_price'=>$products[0]->price,'created_at'=>now(),'updated_at'=>now()],
-                ['gallery_order_id'=>$order2->id,'gallery_product_id'=>$products[1]->id,'product_name'=>$products[1]->name,'quantity'=>12,'unit_price'=>$products[1]->price,'created_at'=>now(),'updated_at'=>now()],
-                ['gallery_order_id'=>$order3->id,'gallery_product_id'=>$products[2]->id,'product_name'=>$products[2]->name,'quantity'=>1,'unit_price'=>$products[2]->price,'created_at'=>now(),'updated_at'=>now()],
+
+                [
+                    'gallery_order_id'   => $order1->id,
+                    'gallery_product_id' => $products[0]->id,
+                    'product_name'       => $products[0]->name,
+                    'quantity'           => 1,
+                    'unit_price'         => $products[0]->price,
+                    'created_at'         => now(),
+                    'updated_at'         => now(),
+                ],
+
+                [
+                    'gallery_order_id'   => $order2->id,
+                    'gallery_product_id' => $products[1]->id,
+                    'product_name'       => $products[1]->name,
+                    'quantity'           => 2,
+                    'unit_price'         => $products[1]->price,
+                    'created_at'         => now(),
+                    'updated_at'         => now(),
+                ],
+
+                [
+                    'gallery_order_id'   => $order3->id,
+                    'gallery_product_id' => $products[2]->id,
+                    'product_name'       => $products[2]->name,
+                    'quantity'           => 1,
+                    'unit_price'         => $products[2]->price,
+                    'created_at'         => now(),
+                    'updated_at'         => now(),
+                ],
+
             ]);
         }
 
-        // ── SAVED DESIGNS ───────────────────────
+        // ---------- PART 2 CONTINUES ----------
+                /*
+        |--------------------------------------------------------------------------
+        | Saved Jacket Designs
+        |--------------------------------------------------------------------------
+        */
+
         SavedDesign::where('user_id', $user->id)->delete();
+
         SavedDesign::insert([
-            ['user_id'=>$user->id,'name'=>'Blue Storm','image'=>'/images/b02.jpg','design_data'=>null,'created_at'=>now(),'updated_at'=>now()],
-            ['user_id'=>$user->id,'name'=>'Fire Edition','image'=>'/images/b09.jpg','design_data'=>null,'created_at'=>now(),'updated_at'=>now()],
-            ['user_id'=>$user->id,'name'=>'Onyx Black','image'=>'/images/b13.jpg','design_data'=>null,'created_at'=>now(),'updated_at'=>now()],
-            ['user_id'=>$user->id,'name'=>'Gold Signature','image'=>'/images/b14.jpg','design_data'=>null,'created_at'=>now(),'updated_at'=>now()],
+
+            [
+                'user_id'     => $user->id,
+                'name'        => 'Classic Black Biker',
+                'image'       => '/images/jacket1.jpg',
+                'design_data' => null,
+                'created_at'  => now(),
+                'updated_at'  => now(),
+            ],
+
+            [
+                'user_id'     => $user->id,
+                'name'        => 'Vintage Brown Rider',
+                'image'       => '/images/jacket7.jpg',
+                'design_data' => null,
+                'created_at'  => now(),
+                'updated_at'  => now(),
+            ],
+
+            [
+                'user_id'     => $user->id,
+                'name'        => 'Luxury Bomber',
+                'image'       => '/images/jacket15.jpg',
+                'design_data' => null,
+                'created_at'  => now(),
+                'updated_at'  => now(),
+            ],
+
+            [
+                'user_id'     => $user->id,
+                'name'        => 'Premium Suede Jacket',
+                'image'       => '/images/jacket24.jpg',
+                'design_data' => null,
+                'created_at'  => now(),
+                'updated_at'  => now(),
+            ],
+
         ]);
 
-        // ── WISHLIST ─────────────────────────────
+        /*
+        |--------------------------------------------------------------------------
+        | Wishlist
+        |--------------------------------------------------------------------------
+        */
+
         WishlistItem::where('user_id', $user->id)->delete();
+
         if ($products->count() >= 4) {
-            foreach ($products->slice(2, 4) as $p) {
+
+            foreach ($products->slice(2, 4) as $product) {
+
                 WishlistItem::create([
-                    'user_id' => $user->id,
-                    'gallery_product_id' => $p->id,
+                    'user_id'            => $user->id,
+                    'gallery_product_id' => $product->id,
                 ]);
+
             }
+
         }
 
-        $this->command->info('✅ Dashboard demo data seeded for ' . $user->email . ' (password: password123)');
+        $this->command->info(
+            '✅ Legacy Leather Dashboard Demo Seeded Successfully for: '
+            . $user->email .
+            ' (Password: password123)'
+        );
     }
 }

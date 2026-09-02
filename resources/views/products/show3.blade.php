@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>{{ $product->name }} — Prosphere Football</title>
+<title>{{ $product->name }} — legacy leathers</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={theme:{extend:{colors:{cream:{DEFAULT:'#F4F1EA',dark:'#EBE6DB'},navy:{DEFAULT:'#1B2035',light:'#252D48'},gold:{DEFAULT:'#C9972A',light:'#E0AD3A',pale:'#FDF3DC'}},fontFamily:{sans:['Inter','sans-serif'],display:['"DM Sans"','Inter','sans-serif']}}}}</script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -88,13 +88,12 @@ footer{background:#1B2035}
 <header class="topbar">
   <div class="max-w-7xl mx-auto px-5 flex items-center justify-between h-14 gap-4">
     <a href="/" class="flex items-center gap-2.5 shrink-0">
-      <div class="w-8 h-8 bg-navy rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">P</span></div>
-      <div><span class="font-display font-extrabold text-navy text-[15px]">PROSPHERE</span><br/><span class="text-gold font-display font-bold text-[11px] tracking-wider leading-none">FOOTBALL</span></div>
+      <div class="w-8 h-8 bg-navy rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">L</span></div>
+      <div><span class="font-display font-extrabold text-navy text-[15px]">LEGACY </span><br/><span class="text-gold font-display font-bold text-[11px] tracking-wider leading-none">LEATHERS</span></div>
     </a>
     <nav class="hidden lg:flex items-center gap-5">
       <a href="/"             class="nav-link">Home</a>
-      <a href="/shop"         class="nav-link">Collections</a>
-      <a href="/designer"   class="nav-link">Designer</a>
+      <a href="/inspiration"   class="nav-link">Inspiration</a>
       <a href="/manufacturing"class="nav-link">Manufacturing</a>
       <a href="/oem"          class="nav-link">OEM</a>
       <a href="/industry-solutions"   class="nav-link">Industries</a>
@@ -119,9 +118,9 @@ footer{background:#1B2035}
 
   <!-- Breadcrumb -->
   <nav class="flex items-center gap-2 text-xs text-gray-400 mb-8">
-    <a href="/shop" class="hover:text-gold transition-colors">Shop</a>
+    <a href="/gallery" class="hover:text-gold transition-colors">Shop</a>
     <span>/</span>
-    <a href="{{ route('gallery.cart.index',['category'=>$product->category]) }}" class="hover:text-gold transition-colors capitalize">{{ \App\Models\GalleryProduct::categoryLabel($product->category) }}</a>
+    <a href="{{ route('gallery',['category'=>$product->category]) }}" class="hover:text-gold transition-colors capitalize">{{ \App\Models\GalleryProduct::categoryLabel($product->category) }}</a>
     <span>/</span>
     <span class="text-navy font-medium">{{ $product->name }}</span>
   </nav>
@@ -203,9 +202,9 @@ footer{background:#1B2035}
       </div>
 
       <!-- Customizer -->
-      <a href="/designer" class="btn-outline w-full py-3.5 text-sm font-bold uppercase tracking-wider mb-6">
+      <a href="/gallery" class="btn-outline w-full py-3.5 text-sm font-bold uppercase tracking-wider mb-6">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-        Open in customizer
+        Explore Our World
       </a>
 
       <!-- Trust badges -->
@@ -273,10 +272,10 @@ footer{background:#1B2035}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10">
       <div>
         <div class="flex items-center gap-2 mb-4">
-          <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">P</span></div>
-          <div><span class="font-display font-extrabold text-white text-base">PROSPHERE</span><br/><span class="text-gold font-display font-bold text-[11px]">FOOTBALL</span></div>
+          <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">L</span></div>
+          <div><span class="font-display font-extrabold text-white text-base">LEGACY </span><br/><span class="text-gold font-display font-bold text-[11px]">LEATHERS</span></div>
         </div>
-        <p class="text-white/40 text-sm leading-relaxed mb-5">We manufacture custom football solutions for clubs, academies, sports brands, distributors, and international buyers worldwide. OEM, private label and bulk production across 40+ countries.</p>
+        <p class="text-white/40 text-sm leading-relaxed mb-5">We Manufacture Jackets For Global Brands, Designers, Retailers & Private Labels.</p>
         <div class="flex gap-2">
           @foreach(['ig','fb','li','yt'] as $s)
           <a href="#" class="w-8 h-8 rounded-full bg-white/8 hover:bg-gold flex items-center justify-center text-white/50 hover:text-white text-[10px] font-bold uppercase transition-colors">{{ $s }}</a>
@@ -294,7 +293,7 @@ footer{background:#1B2035}
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">Business</h4>
         <ul class="space-y-2.5">
-          @foreach([['Custom Designer','designer'],['OEM & Private Label','oem'],['Industry Solutions','industries'],['Distributor Portal','distributors.index'],['Compare Footballs','compare.index']] as $item)
+          @foreach([['Inspiration','inspiration'],['OEM & Private Label','oem'],['Industry Solutions','industries'],['Distributor Portal','distributors.index'],['Compare Footballs','compare.index']] as $item)
           <li><a href="{{ route($item[1]) }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
           @endforeach
         </ul>
@@ -302,14 +301,14 @@ footer{background:#1B2035}
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">Global Office</h4>
         <address class="not-italic text-white/40 text-sm space-y-2">
-          <p>Prosphere Industrial Park,<br/>Sialkot, Pakistan</p>
+          <p>legacy Industrial Park,<br/>Sialkot, Pakistan</p>
           <p><a href="tel:+9230000000000" class="hover:text-white transition-colors">+92 300 000 0000</a></p>
-          <p><a href="mailto:export@prospherefootball.com" class="hover:text-white transition-colors">export@prospherefootball.com</a></p>
+          <p><a href="mailto:export@legacyleathers.com" class="hover:text-white transition-colors">export@legacyleathers.com</a></p>
         </address>
       </div>
     </div>
     <div class="border-t border-white/8 py-4 flex justify-between items-center">
-      <p class="text-white/30 text-xs">© {{ date('Y') }} Prosphere Football. All rights reserved.</p>
+      <p class="text-white/30 text-xs">© {{ date('Y') }} Legacy Leathers. All rights reserved.</p>
       <p class="text-white/30 text-xs">Crafted in Sialkot · Trusted Worldwide</p>
     </div>
   </div>

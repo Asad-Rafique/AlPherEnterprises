@@ -11,7 +11,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certifications & Compliance — Prosphere Football</title>
+    <title>Certifications & Compliance — Legacy Leather</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; }
@@ -23,13 +23,15 @@
     <header class="bg-[#10203B] text-white">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <span class="text-[#D9A441] text-xl">&#9917;</span>
-                <span class="font-bold tracking-wide text-sm md:text-base">PROSPHERE <span class="font-light">FOOTBALL</span></span>
+                <div class="w-7 h-7 bg-[#D9A441] rounded-md flex items-center justify-center">
+                    <span class="text-[#10203B] font-black text-xs">L</span>
+                </div>
+                <span class="font-bold tracking-wide text-sm md:text-base">LEGACY <span class="font-light text-[#D9A441]">LEATHER</span></span>
             </div>
 
             <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-gray-200">
                 <a href="{{ route('home') }}" class="hover:text-[#D9A441]">Home</a>
-                <a href="{{ route('designer') }}" class="hover:text-[#D9A441]">Designer</a>
+                <a href="{{ route('inspiration') }}" class="hover:text-[#D9A441]">Inspiration</a>
                 <a href="{{ route('manufacturing') }}" class="hover:text-[#D9A441]">Manufacturing</a>
                 <a href="{{ route('oem') }}" class="hover:text-[#D9A441]">OEM</a>
                 <a href="{{ route('industries') }}" class="hover:text-[#D9A441]">Industries</a>
@@ -57,8 +59,8 @@ color:#1B2035;">
             Internationally trusted.
         </h1>
         <p class="mt-4 text-sm md:text-base text-[#5C6470] max-w-xl leading-relaxed">
-            Every ball we ship is backed by international quality, safety and sustainability
-            standards — so brand partners, distributors and federations can buy with full
+            Every jacket we ship is backed by international quality, safety and sustainability
+            standards — so brand partners, distributors and retailers can buy with full
             confidence.
         </p>
     </section>
@@ -118,13 +120,15 @@ color:#1B2035;">Quality testing protocol</h6>
         <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-10 text-[13px]">
             <div>
                 <div class="flex items-center gap-2 mb-3">
-                    <span class="text-[#D9A441] text-lg">&#9917;</span>
-                    <span class="font-bold text-white text-sm">PROSPHERE FOOTBALL</span>
+                    <div class="w-6 h-6 bg-[#D9A441] rounded-md flex items-center justify-center">
+                        <span class="text-[#10203B] font-black text-[10px]">L</span>
+                    </div>
+                    <span class="font-bold text-white text-sm">LEGACY LEATHER</span>
                 </div>
                 <p class="text-gray-400 leading-relaxed">
-                    We manufacture custom football solutions for clubs, academies, sports
-                    brands, distributors and international teams — please select your bulk
-                    production or bulk offers.
+                    We manufacture custom leather jacket solutions for retailers, boutiques,
+                    fashion brands, distributors and international buyers — please select
+                    your bulk production or wholesale offers.
                 </p>
                 <div class="flex gap-3 mt-4 text-gray-400">
                     <span>&#9993;</span><span>&#128488;</span><span>&#128279;</span><span>&#128225;</span>
@@ -145,27 +149,27 @@ color:#1B2035;">Quality testing protocol</h6>
             <div>
                 <h4 class="text-white font-semibold mb-3">BUSINESS</h4>
                 <ul class="space-y-2 text-gray-400">
-                    <li><a href="{{ route('designer') }}" class="hover:text-[#D9A441]">Custom Designer</a></li>
+                    <li><a href="{{ route('inspiration') }}" class="hover:text-[#D9A441]">Inspiration</a></li>
                     <li><a href="{{ route('oem') }}" class="hover:text-[#D9A441]">OEM &amp; Private Label</a></li>
                     <li><a href="{{ route('industries') }}" class="hover:text-[#D9A441]">Industry Solutions</a></li>
                     <li><a href="{{ route('distributors.index') }}" class="hover:text-[#D9A441]">Distributor Portal</a></li>
-                    <li><a href="{{ route('compare.index') }}" class="hover:text-[#D9A441]">Compare Footballs</a></li>
+                    <li><a href="{{ route('compare.index') }}" class="hover:text-[#D9A441]">Compare Jackets</a></li>
                 </ul>
             </div>
 
             <div>
                 <h4 class="text-white font-semibold mb-3">Global Office</h4>
                 <p class="text-gray-400 leading-relaxed">
-                    Prosphere Industrial Park,<br>
+                    Legacy Leather Industrial Park,<br>
                     Sialkot, Pakistan
                 </p>
                 <p class="text-gray-400 mt-2">+92 300 000 0000</p>
-                <p class="text-gray-400">export@prosphereFootball.com</p>
+                <p class="text-gray-400">export@legacyleather.com</p>
             </div>
         </div>
 
         <div class="border-t border-white/10 py-4 text-center text-[12px] text-gray-500">
-            &copy; {{ date('Y') }} Prosphere Football. All rights reserved.
+            &copy; {{ date('Y') }} Legacy Leather. All rights reserved.
         </div>
     </footer>
 

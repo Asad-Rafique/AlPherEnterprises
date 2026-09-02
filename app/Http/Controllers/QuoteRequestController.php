@@ -11,11 +11,11 @@ class QuoteRequestController extends Controller
     {
         $validated = $request->validate([
             'name'      => 'required|string|max:255',
-            'email'     => 'required|email|max:255',
+            'email' => 'bail|required|string|max:255|email:filter',
             'company'   => 'nullable|string|max:255',
             'country'   => 'nullable|string|max:100',
             'phone'     => 'nullable|string|max:50',
-            'ball_type' => 'nullable|string|max:100',
+            'product_type' => 'nullable|string|max:100',
             'quantity'  => 'nullable|integer|min:1',
             'message'   => 'nullable|string|max:2000',
         ]);

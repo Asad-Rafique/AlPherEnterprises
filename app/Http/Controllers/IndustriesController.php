@@ -12,10 +12,13 @@ class IndustriesController extends Controller
     /** GET /industry-solutions */
     public function index()
     {
-        $solutions     = IndustrySolution::active()->get();
+        $solutions = IndustrySolution::active()->get();
         $industryTypes = IndustryQuoteRequest::industryTypes();
 
-        return view('industries.index', compact('solutions', 'industryTypes'));
+        return view('industries.index', compact(
+            'solutions',
+            'industryTypes'
+        ));
     }
 
     /** POST /industry-solutions/quote — AJAX save to DB */
@@ -26,12 +29,13 @@ class IndustriesController extends Controller
             'email'         => 'required|email|max:255',
             'company'       => 'nullable|string|max:255',
             'country'       => 'nullable|string|max:100',
-            'industry_type' => 'required|in:football_clubs,academies,sports_brands,retailers,events',
+            'industry_type' => 'required|in:fashion_retailers,boutiques,fashion_brands,distributors,events',
             'quantity'      => 'nullable|integer|min:1',
             'message'       => 'nullable|string|max:2000',
         ]);
 
         $req = IndustryQuoteRequest::create($validated);
+
         $req->reference_code = $req->generateReference();
         $req->save();
 

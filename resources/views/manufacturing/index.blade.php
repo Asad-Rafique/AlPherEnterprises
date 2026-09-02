@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Manufacturing — Prosphere Ball Industries</title>
+<title>Manufacturing — Legacy Leather</title>
 <style>
 
 </style>
@@ -48,18 +48,19 @@
 
 
   /* BUTTONS */
-  .btn-navy{background:#1B2035;color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:.03em;cursor:pointer;transition:background .15s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
-  .btn-navy:hover{background:#252D48}
-  .btn-gold{background:linear-gradient(135deg,#C9972A,#E0AD3A);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:filter .15s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
-  .btn-gold:hover{filter:brightness(1.08)}
+  .btn-navy{background:#1B2035;color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:.03em;cursor:pointer;transition:background .15s,transform .15s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+  .btn-navy:hover{background:#252D48;transform:translateY(-2px)}
+  .btn-gold{background:linear-gradient(135deg,#C9972A,#E0AD3A);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:filter .15s,transform .15s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+  .btn-gold:hover{filter:brightness(1.08);transform:translateY(-2px)}
   .btn-outline{background:transparent;color:#1B2035;border:1.5px solid rgba(0,0,0,.15);border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
-  .btn-outline:hover{border-color:#C9972A;color:#C9972A}
+  .btn-outline:hover{border-color:#C9972A;color:#C9972A;transform:translateY(-2px)}
 
   /* PROCESS CARDS */
   .process-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:14px;padding:22px;transition:box-shadow .2s,transform .2s,border-color .2s}
-  .process-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.08);transform:translateY(-2px);border-color:rgba(201,151,42,.25)}
-  .process-icon{width:42px;height:42px;border-radius:11px;background:#FDF3DC;display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:#C9972A}
+  .process-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.08);transform:translateY(-4px);border-color:rgba(201,151,42,.25)}
+  .process-icon{width:42px;height:42px;border-radius:11px;background:#FDF3DC;display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:#C9972A;transition:transform .3s ease}
   .process-icon svg{width:20px;height:20px}
+  .process-card:hover .process-icon{transform:scale(1.1) rotate(-4deg)}
 
   /* STATS BAR */
   .stats-bar{background:#1B2035}
@@ -67,12 +68,42 @@
   .stat-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
 
   /* CERT CARD */
-  .cert-card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:18px;display:flex;align-items:center;gap:10px;transition:box-shadow .2s,border-color .2s}
-  .cert-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06);border-color:rgba(34,197,94,.3)}
+  .cert-card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:18px;display:flex;align-items:center;gap:10px;transition:box-shadow .2s,border-color .2s,transform .2s}
+  .cert-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06);border-color:rgba(34,197,94,.3);transform:translateY(-3px)}
   .cert-check{width:24px;height:24px;border-radius:50%;background:rgba(34,197,94,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .cert-check svg{width:13px;height:13px;color:#16a34a;stroke:#16a34a}
 
-  /* VIDEO BLOCK */
+  /* ── FACTORY IMAGE SHOWCASE TEMPLATE (right side) ── */
+  .factory-showcase{
+    position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;
+    box-shadow:0 20px 50px rgba(0,0,0,.12);border:1px solid rgba(0,0,0,.06);
+    transition:transform .4s ease,box-shadow .4s ease;
+  }
+  .factory-showcase:hover{transform:translateY(-6px);box-shadow:0 28px 64px rgba(0,0,0,.18)}
+  .factory-showcase::before,.factory-showcase::after{
+    content:'';position:absolute;width:36px;height:36px;border:3px solid rgba(201,151,42,.6);
+    pointer-events:none;z-index:10;
+  }
+  .factory-showcase::before{top:14px;left:14px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+  .factory-showcase::after{bottom:14px;right:14px;border-left:none;border-top:none;border-radius:0 0 6px 0}
+  .factory-showcase img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .factory-showcase:hover img{transform:scale(1.06)}
+  .factory-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(27,32,53,.55) 0%,transparent 45%);z-index:5;pointer-events:none}
+  .factory-badge{
+    position:absolute;top:20px;right:20px;z-index:10;
+    background:linear-gradient(135deg,#C9972A,#E0AD3A);color:#fff;
+    font-family:'DM Sans',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.08em;
+    text-transform:uppercase;padding:6px 12px;border-radius:100px;
+    box-shadow:0 6px 16px rgba(201,151,42,.4);animation:badgePulse 2.6s ease-in-out infinite;
+  }
+  .factory-caption{
+    position:absolute;bottom:16px;left:20px;z-index:10;
+    font-family:'DM Sans',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:#fff;
+  }
+  @keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+  /* VIDEO BLOCK (kept for reference, unused now) */
   .video-block{position:relative;border-radius:14px;overflow:hidden;background:#1B2035;aspect-ratio:16/10}
   .video-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(27,32,53,.35),rgba(27,32,53,.55));display:flex;align-items:center;justify-content:center}
   .play-btn{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,background .2s}
@@ -105,12 +136,28 @@
   ::-webkit-scrollbar-thumb{background:#d1c9b8;border-radius:3px}
 
   section{padding:64px 0}
-  /*header shine css
-  h1, h2, h3, .font-display{ 
-  font-weight: 900 !important; 
-  letter-spacing: -0.02em;
-  -webkit-text-stroke: 0.4px currentColor;
-}*/
+
+  /* ── GOLD SHINE TEXT (heading accent) ── */
+  .shine-gold{
+    background:linear-gradient(100deg,#C9972A 0%,#C9972A 35%,#F5F5F5 48%,#FFFFFF 52%,#E0AD3A 58%,#C9972A 70%,#C9972A 100%);
+    background-size:250% auto;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    animation:shineSweep 4s linear infinite;
+  }
+  @keyframes shineSweep{0%{background-position:200% center}100%{background-position:-200% center}}
+
+  /* ── SITE SCROLL REVEAL (font-size untouched, only opacity/transform) ── */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,.68,0,1.01),transform .7s cubic-bezier(.22,.68,0,1.01)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal-left.visible{opacity:1;transform:translateX(0)}
+  .reveal-right{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal-right.visible{opacity:1;transform:translateX(0)}
+
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  .hero-fade-1{animation:fadeInUp .7s ease .05s both}
+  .hero-fade-2{animation:fadeInUp .7s ease .18s both}
+  .hero-fade-3{animation:fadeInUp .7s ease .3s both}
 </style>
 </head>
 <body>
@@ -119,11 +166,11 @@
 <div class="announce">
   <span>WORLDWIDE EXPORT</span>
   <span>·</span>
-  <span>FIFA-GRADE MANUFACTURING</span>
+  <span>PREMIUM LEATHER CRAFTSMANSHIP</span>
   <span>·</span>
   <span>+92 300 000 0000</span>
   <span>·</span>
-  <a href="mailto:export@prospherefootball.com">export@prospherefootball.com</a>
+  <a href="mailto:export@legacyleather.com">export@legacyleather.com</a>
 </div>
 
 {{-- ── NAV ── --}}
@@ -133,10 +180,10 @@
     {{-- Logo --}}
     <a href="/" class="flex items-center gap-2.5 shrink-0">
       <div class="w-8 h-8 bg-navy rounded-lg flex items-center justify-center">
-        <span class="text-white font-display font-extrabold text-sm">P</span>
+        <span class="text-white font-display font-extrabold text-sm">L</span>
       </div>
       <div class="leading-tight">
-        <span class="font-display font-extrabold text-navy text-[15px]">Prosphere Ball</span>
+        <span class="font-display font-extrabold text-navy text-[15px]">Legacy Leather</span>
         <span class="text-gold font-display font-bold text-[15px]"> Industries</span>
       </div>
     </a>
@@ -144,7 +191,7 @@
     {{-- Nav --}}
     <nav class="hidden lg:flex items-center gap-5">
       <a href="/"              class="nav-link">Home</a>
-      <a href="/designer"    class="nav-link">Designer</a>
+      <a href="/inspiration"    class="nav-link">Inspiration</a>
       <a href="/manufacturing" class="nav-link active">Manufacturing</a>
       <a href="/oem"           class="nav-link">OEM </a>
       <a href="/industry-solutions"   class="nav-link">Industries</a>
@@ -157,8 +204,8 @@
 
     {{-- Right --}}
     <div class="flex items-center gap-2 shrink-0">
-      <a href="/designer" class="btn-gold px-4 py-2 text-xs uppercase tracking-wider">
-        ✦ Design Now
+      <a href="/inspiration" class="btn-gold px-4 py-2 text-xs uppercase tracking-wider">
+        ✦ Inspired Craft
       </a>
       @auth
   <a href="{{ route('dashboard') }}" class="icon-btn" aria-label="Account"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></a>
@@ -178,7 +225,7 @@
 </header>
 
 {{-- ════════════════════════════════════════════
-  HERO — Where every proshere football is born
+  HERO — Where every Legacy Leather jacket is born
 ════════════════════════════════════════════ --}}
 <section class="bg-cream" style="padding:64px 0">
   <div class="max-w-7xl mx-auto px-5">
@@ -186,33 +233,33 @@
 
       {{-- Left text --}}
       <div>
-        <div class="eyebrow mb-4">Manufacturing</div>
-        <h1 style="
+        <div class="eyebrow mb-4 hero-fade-1">Manufacturing</div>
+        <h1 class="hero-fade-2" style="
 font-family:'Manrope',sans-serif;
 font-weight:800;
 font-size:80px;
 line-height:1.05;
 color:#1B2035;">
-  Where every Prosphere<br/>football is born.
+  <span class="shine-gold">Where every Legacy Leather</span></br>jacket is crafted.
 </h1>
-        <p class="text-gray-500 text-base leading-relaxed mb-7 max-w-md">
-          60,000 sq ft. 400+ craftsmen. Seven specialized lines. One
-          obsession: making the best football your money can buy —
-          at any quantity.
+        <p class="text-gray-500 text-base leading-relaxed mb-7 max-w-md hero-fade-3">
+          80,000 sq ft. Skilled leather artisans. Premium craftsmanship. One mission: creating luxury leather jackets for the world's leading fashion brands.
         </p>
-        <button onclick="openTourModal()" class="btn-navy px-6 py-3.5 text-sm uppercase tracking-wide">
+        <button onclick="openTourModal()" class="btn-navy px-6 py-3.5 text-sm uppercase tracking-wide hero-fade-3">
           Book a factory tour
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
 
-      {{-- Right image --}}
-<div class="video-block">
-  <img src="{{ asset('images/factory.jpg') }}"
-       alt="Inside the football factory"
-       class="absolute inset-0 w-full h-full object-cover"
-       onerror="this.style.display='none'"/>
-</div>
+      {{-- Right image — framed showcase template --}}
+      <div class="factory-showcase reveal-right">
+        <img src="{{ asset('images/factoryjacket6.jpg') }}"
+             alt="Inside the Legacy Leather factory"
+             onerror="this.style.display='none'"/>
+        <div class="factory-gradient"></div>
+        <span class="factory-badge">Live Look Inside</span>
+        <span class="factory-caption">Sialkot Factory Floor</span>
+      </div>
     </div>
   </div>
 </section>
@@ -222,17 +269,17 @@ color:#1B2035;">
 ════════════════════════════════════════════ --}}
 <section style="padding:64px 0">
   <div class="max-w-7xl mx-auto px-5">
-    <div class="eyebrow mb-3">Inside Prosphere</div>
-    <h2 style="
+    <div class="eyebrow mb-3 reveal">Inside Our Leather Factory</div>
+    <h2 class="reveal" style="
 font-family:'Manrope',sans-serif;
 font-weight:800;
 font-size:80px;
 line-height:1.05;
-color:#1B2035;">From raw leather to retail-ready.</h2>
+color:#1B2035;">From premium hides to luxury finished jackets.</h2>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       @foreach($processes as $proc)
-      <div class="process-card">
+      <div class="process-card reveal">
         <div class="process-icon">
           @switch($proc->icon)
             @case('layers')
@@ -275,7 +322,7 @@ color:#1B2035;">From raw leather to retail-ready.</h2>
   <div class="max-w-7xl mx-auto px-5">
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-8">
       @foreach($stats as $stat)
-      <div class="text-center">
+      <div class="text-center reveal">
         <p class="stat-num mb-1">{{ $stat->value }}</p>
         <p class="stat-label">{{ $stat->label }}</p>
       </div>
@@ -289,14 +336,14 @@ color:#1B2035;">From raw leather to retail-ready.</h2>
 ════════════════════════════════════════════ --}}
 <section style="padding:64px 0">
   <div class="max-w-7xl mx-auto px-5">
-    <div class="text-center mb-10">
+    <div class="text-center mb-10 reveal">
       <div class="eyebrow mb-3">Certifications</div>
       <h2 class="font-display text-navy" style="font-size:clamp(32px,4.5vw,48px);font-weight:900;">Audited, certified, trusted.</h2>
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-  @foreach(['FIFA Quality Pro', 'ISO 9001', 'BSCI Certified', 'REACH Compliant', 'OEKO-TEX', 'SEDEX Member'] as $certName)
-  <div class="cert-card">
+  @foreach(['Genuine Leather Certified', 'ISO 9001', 'BSCI Certified', 'REACH Compliant', 'OEKO-TEX', 'SEDEX Member'] as $certName)
+  <div class="cert-card reveal">
     <div class="cert-check">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
     </div>
@@ -312,16 +359,16 @@ color:#1B2035;">From raw leather to retail-ready.</h2>
 ════════════════════════════════════════════ --}}
 <section style="padding:64px 0" class="bg-cream">
   <div class="max-w-7xl mx-auto px-5">
-    <div class="bg-white border border-gray-100 rounded-2xl p-10 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+    <div class="bg-white border border-gray-100 rounded-2xl p-10 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 reveal">
       <div>
-        <div class="eyebrow mb-3">See it for yourself</div>
+        <div class="eyebrow mb-3">See our craftsmanship in person</div>
         <h2 style="
 font-family:'Manrope',sans-serif;
 font-weight:800;
 font-size:80px;
 line-height:1.05;
 color:#1B2035;">Book a Factory Tour</h2>
-        <p class="text-gray-400 text-sm max-w-lg">In-person or virtual — see every stage of production live, meet our team, and inspect quality control in action.</p>
+        <p class="text-gray-400 text-sm max-w-lg">Visit our manufacturing facility or schedule a live virtual tour to experience every stage of premium leather jacket production.</p>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 shrink-0">
         <button onclick="openTourModal()" class="btn-navy px-7 py-4 text-sm uppercase tracking-wider">
@@ -343,10 +390,10 @@ color:#1B2035;">Book a Factory Tour</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10">
       <div>
         <div class="flex items-center gap-2 mb-4">
-          <div class="w-8 h-8 bg-navy-light rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">T</span></div>
-          <span class="font-display font-extrabold text-white text-base">Prosphere Ball <span class="text-gold">Industries</span></span>
+          <div class="w-8 h-8 bg-navy-light rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">L</span></div>
+          <span class="font-display font-extrabold text-white text-base">Legacy Leather <span class="text-gold">Industries</span></span>
         </div>
-        <p class="text-white/40 text-sm leading-relaxed mb-5">International custom football manufacturer &amp; exporter. OEM, private label and bulk production for clubs, academies and sports brands in 40+ countries.</p>
+        <p class="text-white/40 text-sm leading-relaxed mb-5">Legacy Leather is a premium leather jacket manufacturer specializing in OEM, private label and wholesale production for fashion brands, retailers and distributors across 50+ countries.</p>
         <div class="flex gap-2">
           @foreach(['ig','fb','li','yt','tw'] as $s)
           <a href="#" class="w-8 h-8 rounded-full bg-white/8 hover:bg-gold flex items-center justify-center text-white/50 hover:text-white text-[10px] font-bold uppercase transition-colors">{{ $s }}</a>
@@ -356,7 +403,7 @@ color:#1B2035;">Book a Factory Tour</h2>
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">COMPANY</h4>
         <ul class="space-y-2.5">
-          @foreach([['Brand Story','brand-story'], ['Manufacturing','manufacturing'], ['Innovation Lab','innovation'], ['Certifications','certifications'], ['Global Projects','global-projects']] as $item)
+          @foreach([['Brand Story','brand-story'], ['Manufacturing','manufacturing'], ['Explore Our Brand','inspiration'], ['Certifications','certifications'], ['Global Projects','global-projects']] as $item)
           <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
           @endforeach
         </ul>
@@ -364,7 +411,7 @@ color:#1B2035;">Book a Factory Tour</h2>
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">BUSINESS</h4>
         <ul class="space-y-2.5">
-          @foreach([['Custom Designer','designer'], ['OEM & Private Label', 'oem'], ['Industry Solutions', 'industry-solutions'], ['Distributors Portal', 'distributors'], ['Compare Footballs', 'compare']] as $item)
+          @foreach([['Inspiration','inspiration'], ['OEM & Private Label', 'oem'], ['Industry Solutions', 'industry-solutions'], ['Distributors Portal', 'distributors'], ['Compare Jackets', 'compare']] as $item)
           <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
           @endforeach
         </ul>
@@ -372,14 +419,14 @@ color:#1B2035;">Book a Factory Tour</h2>
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">Global Office</h4>
         <address class="not-italic text-white/40 text-sm space-y-2">
-          <p>Prosphere Industrial Park,<br/>Sialkot, Pakistan</p>
+          <p>Legacy Leather Industrial Park,<br/>Sialkot, Pakistan</p>
           <p><a href="tel:+9230000000" class="hover:text-white transition-colors">+92 300 000 0000</a></p>
-          <p><a href="mailto:export@prosphereballindustries.com" class="hover:text-white transition-colors">export@prosphereballindustries.com</a></p>
+          <p><a href="mailto:export@legacyleatherindustries.com" class="hover:text-white transition-colors">export@legacyleatherindustries.com</a></p>
         </address>
       </div>
     </div>
     <div class="border-t border-white/8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="text-white/30 text-xs">© {{ date('Y') }} Prosphere Ball Industries. All rights reserved.</p>
+      <p class="text-white/30 text-xs">© {{ date('Y') }} Legacy Leather Industries. All rights reserved.</p>
       <div class="flex gap-4">
         <a href="#" class="text-white/30 hover:text-white/60 text-xs transition-colors">Crafted in Sialkot</a>
         <a href="#" class="text-white/30 hover:text-white/60 text-xs transition-colors">Product Standards</a>
@@ -512,22 +559,17 @@ function showToast(msg) {
   setTimeout(() => toast.classList.remove('show'), 3500);
 }
 
-// Scroll reveal
+// Scroll reveal (applies to .reveal, .reveal-left, .reveal-right, plus existing cards)
 const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
+  entries.forEach((e, i) => {
     if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
+      setTimeout(() => e.target.classList.add('visible'), i * 40);
+      obs.unobserve(e.target);
     }
   });
 }, { threshold: 0.1 });
 
-document.querySelectorAll('.process-card,.cert-card').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(16px)';
-  el.style.transition = 'opacity .5s ease, transform .5s ease';
-  obs.observe(el);
-});
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
 </script>
 <script>
 window.addEventListener('load', function(){

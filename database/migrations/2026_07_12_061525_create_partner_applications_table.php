@@ -18,7 +18,7 @@ return new class extends Migration
 
             // Partnership details
             $table->enum('partnership_type', [
-                'sports_retailer',
+                'fashion_retailer',
                 'importer',
                 'distributor',
                 'online_reseller',

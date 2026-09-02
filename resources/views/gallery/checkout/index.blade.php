@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@section('title', 'Checkout — Prosphere Football')
+@section('title', 'Checkout — Legacy Leather')
 @section('content')
 
 <main class="max-w-6xl mx-auto px-5 py-12">
   <h1 class="font-display font-black text-navy text-4xl mb-8">Checkout</h1>
 
-  <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+  <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start" novalidate>
     @csrf
     <div class="lg:col-span-2 space-y-6">
 
@@ -19,7 +19,7 @@
           </div>
           <div>
             <label class="block text-xs font-black text-navy/50 uppercase tracking-wider mb-1.5">Phone</label>
-            <input type="text" name="phone" class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium" placeholder="+1 (555) 123-4567"/>
+            <input type="text" name="phone" required class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium" placeholder="+1 (555) 123-4567"/>
           </div>
         </div>
       </div>
@@ -39,7 +39,7 @@
         </div>
         <div class="mb-4">
           <label class="block text-xs font-black text-navy/50 uppercase tracking-wider mb-1.5">Address</label>
-          <input type="text" name="address" required class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium" placeholder="123 Athlete St"/>
+          <input type="text" name="address" required class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium" placeholder="123 Main St"/>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
@@ -48,11 +48,11 @@
           </div>
           <div>
             <label class="block text-xs font-black text-navy/50 uppercase tracking-wider mb-1.5">State</label>
-            <input type="text" name="state" class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium"/>
+            <input type="text" name="state" required class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium"/>
           </div>
           <div>
             <label class="block text-xs font-black text-navy/50 uppercase tracking-wider mb-1.5">Zip</label>
-            <input type="text" name="zip" class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium"/>
+            <input type="text" name="zip" required class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium"/>
           </div>
         </div>
       </div>
@@ -62,16 +62,16 @@
         <h2 class="font-display font-black text-navy text-lg mb-5">Payment</h2>
         <div class="mb-4">
           <label class="block text-xs font-black text-navy/50 uppercase tracking-wider mb-1.5">Card number</label>
-          <input type="text" class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium" placeholder="4242 4242 4242 4242"/>
+          <input type="text" name="card_number" required class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium" placeholder="4242 4242 4242 4242"/>
         </div>
         <div class="grid grid-cols-2 gap-4 mb-4">
           <div>
             <label class="block text-xs font-black text-navy/50 uppercase tracking-wider mb-1.5">Expiry</label>
-            <input type="text" class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium" placeholder="MM/YY"/>
+            <input type="text" name="card_expiry" required class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium" placeholder="MM/YY"/>
           </div>
           <div>
             <label class="block text-xs font-black text-navy/50 uppercase tracking-wider mb-1.5">CVC</label>
-            <input type="text" class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium" placeholder="123"/>
+            <input type="text" name="card_cvc" required class="w-full border-2 border-gray-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold font-medium" placeholder="123"/>
           </div>
         </div>
         <p class="text-xs text-gray-400 flex items-center gap-1.5">
@@ -84,6 +84,12 @@
     {{-- Order Summary --}}
     <div class="bg-white rounded-2xl border border-gray-100 p-6 sticky top-24">
       <h2 class="font-display font-black text-navy text-lg mb-5">Order</h2>
+
+      {{-- Validation message banner --}}
+      <div id="checkout-error" class="hidden mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 text-sm px-4 py-3 font-medium">
+        Please fill all the fields.
+      </div>
+
       <div class="space-y-3 mb-5 pb-5 border-b border-gray-100">
         @foreach($items as $item)
         <div class="flex items-center gap-3">
@@ -119,8 +125,37 @@
 
 <script>
 const CSRF = document.querySelector('meta[name=csrf-token]')?.content || '';
-document.getElementById('checkout-form').addEventListener('submit', async function(e){
+const form = document.getElementById('checkout-form');
+const errorBanner = document.getElementById('checkout-error');
+
+form.addEventListener('submit', async function(e){
   e.preventDefault();
+
+  // ── VALIDATE ALL REQUIRED FIELDS ARE FILLED ──
+  const requiredFields = form.querySelectorAll('[required]');
+  let firstInvalid = null;
+  let allFilled = true;
+
+  requiredFields.forEach(field => {
+    const value = field.value.trim();
+    if (!value) {
+      allFilled = false;
+      field.classList.add('border-red-400');
+      if (!firstInvalid) firstInvalid = field;
+    } else {
+      field.classList.remove('border-red-400');
+    }
+  });
+
+  if (!allFilled) {
+    errorBanner.classList.remove('hidden');
+    errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (firstInvalid) firstInvalid.focus();
+    return; // stop — do NOT place the order
+  }
+
+  errorBanner.classList.add('hidden');
+
   const btn = document.getElementById('place-order-btn');
   btn.disabled = true;
   btn.textContent = 'Placing order...';
@@ -147,6 +182,19 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
     btn.disabled = false;
     btn.innerHTML = 'Place order';
   }
+});
+
+// Clear the red border + banner as soon as the user starts fixing a field
+form.querySelectorAll('[required]').forEach(field => {
+  field.addEventListener('input', function() {
+    if (this.value.trim()) {
+      this.classList.remove('border-red-400');
+    }
+    const anyStillInvalid = Array.from(form.querySelectorAll('[required]')).some(f => !f.value.trim());
+    if (!anyStillInvalid) {
+      errorBanner.classList.add('hidden');
+    }
+  });
 });
 </script>
 @endsection

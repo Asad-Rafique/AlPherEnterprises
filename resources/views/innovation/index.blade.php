@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Innovation Lab — Engineering the Future of Football</title>
+<title>Innovation Lab — Engineering the Future of Leather Jackets</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -44,28 +44,28 @@
   .btn-gold{background:linear-gradient(135deg,#C9972A,#E0AD3A);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:filter .15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
   .btn-gold:hover{filter:brightness(1.08)}
 
-  /* HERO — full dark navy */
-  .hero{background:#1B2035;min-height:calc(100vh - 110px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0}
+  /* HERO — now white/light to match site */
+  .hero{background:#fff;min-height:calc(100vh - 110px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0}
   .hero-left{padding:80px 64px 80px 80px}
   .hero-right{padding:40px 64px 40px 0;display:flex;align-items:center;justify-content:center}
   .hero-img-box{background:#F5EDD8;border-radius:20px;overflow:hidden;width:100%;max-width:480px;aspect-ratio:1/0.85;display:flex;align-items:center;justify-content:center}
   .hero-img-box img{width:100%;height:100%;object-fit:cover;object-position:center}
 
   /* EYEBROW PILL */
-  .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.15);border-radius:100px;padding:6px 16px;margin-bottom:28px}
+  .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,0,0,.1);border-radius:100px;padding:6px 16px;margin-bottom:28px}
   .eyebrow-pill svg{width:14px;height:14px;color:#C9972A;stroke:#C9972A}
-  .eyebrow-pill span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .eyebrow-pill span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(27,32,53,.55)}
 
   /* HERO HEADING */
-  .hero-h1{font-family:'DM Sans',sans-serif;font-size:clamp(44px,5.5vw,64px);font-weight:800;line-height:1.08;color:#fff;margin-bottom:24px}
+  .hero-h1{font-family:'DM Sans',sans-serif;font-size:clamp(44px,5.5vw,64px);font-weight:800;line-height:1.08;color:#1B2035;margin-bottom:24px}
   .hero-h1 .gold{color:#C9972A}
 
   /* HERO DESC */
-  .hero-desc{font-size:15px;color:rgba(255,255,255,.55);line-height:1.8;max-width:440px;margin-bottom:36px}
+  .hero-desc{font-size:15px;color:rgba(27,32,53,.6);line-height:1.8;max-width:440px;margin-bottom:36px}
 
   /* HERO CTA */
-  .btn-hero{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;padding:13px 28px;display:inline-flex;align-items:center;gap:8px;transition:all .2s;text-decoration:none}
-  .btn-hero:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.5)}
+  .btn-hero{background:transparent;color:#1B2035;border:1.5px solid rgba(0,0,0,.18);border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;padding:13px 28px;display:inline-flex;align-items:center;gap:8px;transition:all .2s;text-decoration:none}
+  .btn-hero:hover{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.3)}
 
   /* RESEARCH SECTION */
   .research-section{background:#F4F1EA;padding:80px 0}
@@ -125,10 +125,10 @@
 
 {{-- ANNOUNCE --}}
 <div class="announce">
-  <span>WORLDWIDE EXPORT · FIFA-GRADE MANUFACTURING</span>
+  <span>WORLDWIDE EXPORT · PREMIUM LEATHER CRAFTSMANSHIP</span>
   <span>EN · USD</span>
   <span>+92 300 000 0000</span>
-  <span>export@prospherefootball.com</span>
+  <span>export@legacyleather.com</span>
 </div>
 
 {{-- NAV --}}
@@ -138,18 +138,18 @@
     {{-- Logo --}}
     <a href="/" class="flex items-center gap-2.5 shrink-0">
       <div class="w-8 h-8 bg-navy rounded-lg flex items-center justify-center">
-        <span class="text-white font-display font-extrabold text-sm">P</span>
+        <span class="text-white font-display font-extrabold text-sm">L</span>
       </div>
       <div class="leading-tight">
-        <div class="font-display font-extrabold text-navy text-[15px] leading-none">PROSPHERE</div>
-        <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">FOOTBALL</div>
+        <div class="font-display font-extrabold text-navy text-[15px] leading-none">LEGACY</div>
+        <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">LEATHER</div>
       </div>
     </a>
 
     {{-- Nav --}}
     <nav class="hidden lg:flex items-center gap-5">
       <a href="/"             class="nav-link">Home</a>
-      <a href="/designer"   class="nav-link">Designer</a>
+      <a href="/inspiration"   class="nav-link">Inspiration</a>
       <a href="/manufacturing"class="nav-link">Manufacturing</a>
       <a href="/oem"          class="nav-link">OEM</a>
       <a href="/industry-solutions" class="nav-link">Industries</a>
@@ -177,7 +177,7 @@
 </header>
 
 {{-- ════════════════════════
-  HERO — DARK NAVY
+  HERO — WHITE (matches site)
 ════════════════════════ --}}
 <div class="hero">
 
@@ -190,7 +190,7 @@
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
       </svg>
-      <span>R&D · MATERIAL SCIENCE · AERODYNAMICS</span>
+      <span>R&D · MATERIAL SCIENCE · TANNING TECHNOLOGY</span>
     </div>
 
     {{-- Heading --}}
@@ -201,29 +201,29 @@ font-weight:800;
 font-size:80px;
 line-height:1.05;
 color:#1B2035;">
-     <span class="gold">Engineering the<br/></span>
-      <span class="gold">Future of Footballs</span><br/>
+     <span class="gold">Crafted For Brands<br/></span>
+      <span class="gold">Built For Legacy</span><br/>
     </h1>
 
     {{-- Description --}}
     <p class="hero-desc">
-      Our innovation lab combines material science, aerodynamic testing and AI-assisted
-      panel design to develop the next generation of match, training and signature balls
-      — for the world's most demanding clubs and brands.
+      Our innovation lab combines material science, hide-tanning research and AI-assisted
+      panel design to develop the next generation of biker, bomber and signature jackets
+      — for the world's most demanding retailers and brands.
     </p>
 
     {{-- CTA --}}
     <a href="#" onclick="openModal(); return false;" class="btn-hero">
-      Co-develop a custom ball
+      Co-develop a custom jacket
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
     </a>
   </div>
 
-  {{-- RIGHT — Ball Image --}}
+  {{-- RIGHT — Jacket Image --}}
   <div class="hero-right">
     <div class="hero-img-box">
-      <img src="{{ asset('images/b03.jpg') }}"
-           alt="Innovation Lab Football"
+      <img src="{{ asset('images/factoryjacket8.jpg') }}"
+           alt="Innovation Lab Leather Jacket"
            onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#F5EDD8,#EDE0C0)';this.style.display='none'"/>
     </div>
   </div>
@@ -235,14 +235,14 @@ color:#1B2035;">
 <div class="research-section">
   <div class="max-w-7xl mx-auto px-5">
 
-    <h4 style="
+    <h6 style="
 font-family:'Manrope',sans-serif;
 font-weight:800;
 font-size:80px;
 line-height:1.05;
 color:#1B2035;">
       Active research areas
-    </h4>
+    </h6>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
@@ -324,15 +324,15 @@ color:#1B2035;">
       <div>
         <div class="flex items-center gap-2.5 mb-4">
           <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center">
-            <span class="text-white font-display font-extrabold text-sm">P</span>
+            <span class="text-white font-display font-extrabold text-sm">L</span>
           </div>
           <div>
-            <div class="font-display font-extrabold text-white text-[15px] leading-none">PROSPHERE</div>
-            <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">FOOTBALL</div>
+            <div class="font-display font-extrabold text-white text-[15px] leading-none">LEGACY</div>
+            <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">LEATHER</div>
           </div>
         </div>
         <p class="text-white/40 text-sm leading-relaxed mb-5">
-          We manufacture custom football solutions for clubs, academies, sports brands,
+          We craft custom leather jacket solutions for retailers, boutiques, fashion brands,
           distributors, and international buyers worldwide. OEM, private label and bulk
           production across 40+ countries.
         </p>
@@ -356,7 +356,7 @@ color:#1B2035;">
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">COMPANY</h4>
         <ul class="space-y-2.5">
-          @foreach([['Brand Story','brand-story'], ['Manufacturing','manufacturing'], ['Innovation Lab','innovation'], ['Certifications','certifications'], ['Global Projects','global-projects'],] as $item)
+          @foreach([['Brand Story','brand-story'], ['Manufacturing','manufacturing'], ['Explore Our Brand','inspiration'], ['Certifications','certifications'], ['Global Projects','global-projects'],] as $item)
           <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
           @endforeach
         </ul>
@@ -367,11 +367,11 @@ color:#1B2035;">
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">Business</h4>
         <ul class="space-y-2.5">
           @foreach([
-  ['Custom Designer','designer'],
+  ['Inspiration','inspiration'],
   ['OEM & Private Label', 'oem'],
   ['Industry Solutions', 'industry-solutions'],
   ['Distributor Portal', 'distributors'],
-  ['Compare Footballs', 'compare'],
+  ['Compare Jackets', 'compare'],
 ] as $item)
 <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
 @endforeach
@@ -384,7 +384,7 @@ color:#1B2035;">
         <address class="not-italic text-white/40 text-sm space-y-3 leading-relaxed">
           <div class="flex items-start gap-2">
             <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span>Prosphere Industrial Park,<br/>Sialkot, Pakistan</span>
+            <span>Legacy Leather Industrial Park,<br/>Sialkot, Pakistan</span>
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
@@ -392,14 +392,14 @@ color:#1B2035;">
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            <a href="mailto:export@prospherefootball.com" class="hover:text-white transition-colors">export@prospherefootball.com</a>
+            <a href="mailto:export@legacyleather.com" class="hover:text-white transition-colors">export@legacyleather.com</a>
           </div>
         </address>
       </div>
     </div>
 
     <div class="border-t border-white/8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="text-white/30 text-xs">© {{ date('Y') }} Prosphere Football. All rights reserved.</p>
+      <p class="text-white/30 text-xs">© {{ date('Y') }} Legacy Leather. All rights reserved.</p>
       <p class="text-white/30 text-xs">Crafted in Sialkot · Trusted Worldwide</p>
     </div>
   </div>
@@ -412,7 +412,7 @@ color:#1B2035;">
   <div class="modal-card">
     <div class="flex items-start justify-between mb-6">
       <div>
-        <h2 class="font-display font-bold text-navy text-2xl">Co-develop a Custom Ball</h2>
+        <h2 class="font-display font-bold text-navy text-2xl">Co-develop a Custom Jacket</h2>
         <p class="text-gray-400 text-sm mt-1">Our innovation team will reach out within 48 hours.</p>
       </div>
       <button onclick="closeModal()" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center shrink-0 ml-4 transition-colors">
@@ -434,7 +434,7 @@ color:#1B2035;">
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="form-label">Company</label>
-          <input type="text" name="company" class="form-input" placeholder="Brand / Club"/>
+          <input type="text" name="company" class="form-input" placeholder="Brand / Retailer"/>
         </div>
         <div>
           <label class="form-label">Country</label>
@@ -444,10 +444,10 @@ color:#1B2035;">
       <div>
         <label class="form-label">Project Type</label>
         <select name="project_type" class="form-input form-select">
-          <option value="custom_ball">Custom Match Ball</option>
+          <option value="custom_jacket">Custom Signature Jacket</option>
           <option value="oem">OEM / Private Label</option>
           <option value="research">R&D Collaboration</option>
-          <option value="smart_ball">Smart Ball Prototype</option>
+          <option value="smart_jacket">Smart Textile Prototype</option>
         </select>
       </div>
       <div>

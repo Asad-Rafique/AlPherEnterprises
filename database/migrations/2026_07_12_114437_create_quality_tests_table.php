@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('quality_tests', function (Blueprint $table) {
             $table->id();
-            $table->string('test_name');     // e.g. "Circumference & weight"
-            $table->string('standard');      // e.g. "FIFA Quality Pro"
-            $table->string('frequency');     // e.g. "Every batch"
+            $table->string('test_name');     
+            $table->string('standard');      
+            $table->string('frequency');     
             $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
         });

@@ -12,10 +12,10 @@ return new class extends Migration
             $table->id();
             $table->string('client_name');
             $table->string('client_country');
-            $table->string('industry');              // Retailer, Sports Brand, Club, etc.
+            $table->string('industry');              // .
             $table->string('partnership_type');      // White Label, Private Label, etc.
             $table->integer('units_delivered');
-            $table->string('ball_type');             // Match, Training, etc.
+            $table->string('product_type');             // Leather Jackets, Bomber Jackets, etc.
             $table->text('challenge')->nullable();
             $table->text('solution')->nullable();
             $table->text('result')->nullable();

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
+use App\Models\GalleryProduct;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 
@@ -10,70 +10,230 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $featuredProducts = Product::featured()->take(8)->get();
+        /*
+        |--------------------------------------------------------------------------
+        | Featured Products
+        |--------------------------------------------------------------------------
+        */
+        $featuredProducts = GalleryProduct::where('is_featured', 1)
+            ->orderBy('sort_order')
+            ->take(8)
+            ->get();
 
+        /*
+        |--------------------------------------------------------------------------
+        | Product Categories
+        |--------------------------------------------------------------------------
+        */
         $categories = [
-            ['key' => 'match',       'label' => 'Match Footballs',    'desc' => 'FIFA approved match balls'],
-            ['key' => 'training',    'label' => 'Training Footballs', 'desc' => 'Durable training packages'],
-            ['key' => 'club',        'label' => 'Club Footballs',     'desc' => 'Branded club editions'],
-            ['key' => 'academy',     'label' => 'Academy Footballs',  'desc' => 'Made for every age group'],
-            ['key' => 'tournament',  'label' => 'Tournament',         'desc' => 'Competition cup balls'],
-            ['key' => 'promotional', 'label' => 'Promotional',        'desc' => 'Logo balls for events'],
-            ['key' => 'futsal',      'label' => 'Futsal',             'desc' => 'Dimensions entry only'],
-            ['key' => 'mini',        'label' => 'Mini Footballs',     'desc' => 'Perfect sizing for kids'],
-            ['key' => 'signature',   'label' => 'Signature Premium',  'desc' => 'Finest hand-crafted balls'],
+            [
+                'key'   => 'men',
+                'label' => 'Men\'s Jackets',
+                'desc'  => 'Premium leather jackets for men',
+            ],
+            [
+                'key'   => 'women',
+                'label' => 'Women\'s Jackets',
+                'desc'  => 'Elegant leather jackets for women',
+            ],
+            [
+                'key'   => 'kids',
+                'label' => 'Kids Jackets',
+                'desc'  => 'Comfortable leather styles for kids',
+            ],
         ];
 
+        /*
+        |--------------------------------------------------------------------------
+        | Brand Stats
+        |--------------------------------------------------------------------------
+        */
         $stats = [
-            ['number' => '500,000+', 'label' => 'Balls Manufactured'],
-            ['number' => '40+',      'label' => 'Countries Served'],
-            ['number' => '2,000+',   'label' => 'Custom Designs'],
-            ['number' => '98%',      'label' => 'Satisfaction Rate'],
+            [
+                'number' => '25+',
+                'label'  => 'Years of Experience',
+            ],
+            [
+                'number' => '40+',
+                'label'  => 'Countries Served',
+            ],
+            [
+                'number' => '100K+',
+                'label'  => 'Jackets Crafted',
+            ],
+            [
+                'number' => '98%',
+                'label'  => 'Client Satisfaction',
+            ],
         ];
 
+        /*
+        |--------------------------------------------------------------------------
+        | Manufacturing Process
+        |--------------------------------------------------------------------------
+        */
         $processSteps = [
-            ['step' => '01', 'title' => 'Consultation',      'desc' => 'Share your vision, branding, and delivery timeline.'],
-            ['step' => '02', 'title' => 'Design Approval',   'desc' => 'Free digital design proofs within 24 hours.'],
-            ['step' => '03', 'title' => 'Prototype',         'desc' => 'Physical sample made for right approval.'],
-            ['step' => '04', 'title' => 'Production',        'desc' => 'Full-run premium PU leather manufacturing.'],
-            ['step' => '05', 'title' => 'Quality Testing',   'desc' => 'FIFA standards, pressure, and weight checks.'],
-            ['step' => '06', 'title' => 'Packaging',         'desc' => 'Custom branded or retail-ready packaging.'],
-            ['step' => '07', 'title' => 'Worldwide Shipping','desc' => 'Air & sea freight with full documentation.'],
+            [
+                'step'  => '01',
+                'title' => 'Consultation',
+                'desc'  => 'Share your vision, requirements, branding, and delivery timeline.',
+            ],
+            [
+                'step'  => '02',
+                'title' => 'Design & Development',
+                'desc'  => 'Our team transforms your ideas into detailed jacket designs.',
+            ],
+            [
+                'step'  => '03',
+                'title' => 'Material Selection',
+                'desc'  => 'Choose premium leather, linings, hardware, and finishing details.',
+            ],
+            [
+                'step'  => '04',
+                'title' => 'Prototype',
+                'desc'  => 'A physical sample is developed for approval before production.',
+            ],
+            [
+                'step'  => '05',
+                'title' => 'Production',
+                'desc'  => 'Skilled craftsmen manufacture every jacket with precision.',
+            ],
+            [
+                'step'  => '06',
+                'title' => 'Quality Testing',
+                'desc'  => 'Every jacket is inspected for stitching, material, fit, and finishing.',
+            ],
+            [
+                'step'  => '07',
+                'title' => 'Worldwide Shipping',
+                'desc'  => 'Secure packaging and reliable worldwide delivery for every order.',
+            ],
         ];
 
+        /*
+        |--------------------------------------------------------------------------
+        | Industry Solutions
+        |--------------------------------------------------------------------------
+        */
         $industrySolutions = [
-            ['key' => 'clubs',     'label' => 'Football Clubs',  'desc' => 'Custom match balls and club editions.'],
-            ['key' => 'academies', 'label' => 'Academies',       'desc' => 'Durable training packages for every age group.'],
-            ['key' => 'brands',    'label' => 'Sports Brands',   'desc' => 'Private label production at scale.'],
-            ['key' => 'retailers', 'label' => 'Retailers',       'desc' => 'Wholesale pricing, full footwear solutions.'],
-            ['key' => 'events',    'label' => 'Events & Promo',  'desc' => 'Branded event balls and fan merchandise.'],
+            [
+                'key'   => 'fashion',
+                'label' => 'Fashion Brands',
+                'desc'  => 'Private-label leather jacket production for growing fashion brands.',
+            ],
+            [
+                'key'   => 'retail',
+                'label' => 'Retailers',
+                'desc'  => 'Wholesale leather jackets designed for retail collections.',
+            ],
+            [
+                'key'   => 'corporate',
+                'label' => 'Corporate',
+                'desc'  => 'Custom branded jackets for teams, organizations, and businesses.',
+            ],
+            [
+                'key'   => 'motorcycle',
+                'label' => 'Motorcycle',
+                'desc'  => 'Durable biker jackets built for performance and style.',
+            ],
+            [
+                'key'   => 'lifestyle',
+                'label' => 'Lifestyle Brands',
+                'desc'  => 'Premium leather collections created around your brand identity.',
+            ],
         ];
 
+        /*
+        |--------------------------------------------------------------------------
+        | Innovation
+        |--------------------------------------------------------------------------
+        */
         $innovations = [
-            ['icon' => '🔬', 'title' => 'Material Research', 'desc' => 'PU microfiber, recycled composites, and next-gen foam bladder tech.', 'link' => 'EXPLORE →'],
-            ['icon' => '⚽', 'title' => 'Smart Match Ball',  'desc' => 'Embedded sensor integration for data-driven match analysis.', 'link' => 'EXPLORE →'],
-            ['icon' => '💨', 'title' => 'Wind-Tunnel Testing','desc' => 'Aerodynamic panel geometry tested for consistent flight trajectory.', 'link' => 'EXPLORE →'],
-            ['icon' => '🤖', 'title' => 'AI Panel Design',   'desc' => 'Machine-learning driven panel layout optimization for ball symmetry.', 'link' => 'EXPLORE →'],
+            [
+                'icon'  => '🧵',
+                'title' => 'Material Innovation',
+                'desc'  => 'Premium leather, sustainable alternatives, and advanced materials.',
+                'link'  => 'EXPLORE →',
+            ],
+            [
+                'icon'  => '🎨',
+                'title' => 'Custom Design',
+                'desc'  => 'Turn your creative vision into a completely customized jacket.',
+                'link'  => 'EXPLORE →',
+            ],
+            [
+                'icon'  => '⚙️',
+                'title' => 'Smart Manufacturing',
+                'desc'  => 'Modern production techniques combined with skilled craftsmanship.',
+                'link'  => 'EXPLORE →',
+            ],
+            [
+                'icon'  => '✨',
+                'title' => 'Premium Finishing',
+                'desc'  => 'Detailed stitching, hardware, lining, and finishing for lasting quality.',
+                'link'  => 'EXPLORE →',
+            ],
         ];
 
+        /*
+        |--------------------------------------------------------------------------
+        | Certifications
+        |--------------------------------------------------------------------------
+        */
         $certifications = [
-            ['title' => 'FIFA Quality Pro',  'desc' => 'Highest standard of professional match ball certification.'],
-            ['title' => 'ISO 9001:2015',     'desc' => 'Quality management systems across production.'],
-            ['title' => 'BSCI / SEDEX',      'desc' => 'Ethical production and labour compliance verified.'],
-            ['title' => 'REACH Compliant',   'desc' => 'No harmful chemical substances in materials.'],
+            [
+                'title' => 'Quality Assured',
+                'desc'  => 'Strict quality control throughout every stage of production.',
+            ],
+            [
+                'title' => 'Premium Materials',
+                'desc'  => 'Carefully selected leather and materials for long-lasting products.',
+            ],
+            [
+                'title' => 'Ethical Production',
+                'desc'  => 'Responsible manufacturing practices and workplace standards.',
+            ],
+            [
+                'title' => 'Export Ready',
+                'desc'  => 'Internationally prepared production and packaging standards.',
+            ],
         ];
 
+        /*
+        |--------------------------------------------------------------------------
+        | Export Countries
+        |--------------------------------------------------------------------------
+        */
         $exportCountries = [
-            'United States', 'Canada', 'United Kingdom', 'Germany',
-            'France', 'Australia', 'United Arab Emirates', 'Japan',
+            'United States',
+            'Canada',
+            'United Kingdom',
+            'Germany',
+            'France',
+            'Australia',
+            'United Arab Emirates',
+            'Japan',
         ];
 
-        $testimonials = Testimonial::active()->take(5)->get();
+        /*
+        |--------------------------------------------------------------------------
+        | Testimonials
+        |--------------------------------------------------------------------------
+        */
+        $testimonials = Testimonial::active()
+            ->take(5)
+            ->get();
 
         return view('home.index', compact(
-            'featuredProducts', 'categories', 'stats', 'processSteps',
-            'industrySolutions', 'innovations', 'certifications',
-            'exportCountries', 'testimonials'
+            'featuredProducts',
+            'categories',
+            'stats',
+            'processSteps',
+            'industrySolutions',
+            'innovations',
+            'certifications',
+            'exportCountries',
+            'testimonials'
         ));
     }
 }

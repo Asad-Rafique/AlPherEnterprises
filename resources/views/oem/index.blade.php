@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>OEM & Private Label — Titan Ball Industries</title>
+<title>OEM & Private Label — Legacy Leather</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -132,11 +132,11 @@
 <div class="announce">
   <span>WORLDWIDE EXPORT</span>
   <span>·</span>
-  <span>FIFA-GRADE MANUFACTURING</span>
+  <span>PREMIUM LEATHER CRAFTSMANSHIP</span>
   <span>·</span>
   <span>+92 300 000 0000</span>
   <span>·</span>
-  <a href="mailto:export@prosphereballindustries.com">export@prosphereballindustries.com</a>
+  <a href="mailto:export@legacyleather.com">export@legacyleather.com</a>
 </div>
 
 {{-- ── NAV ── --}}
@@ -146,18 +146,18 @@
     {{-- Logo --}}
     <a href="/" class="flex items-center gap-2.5 shrink-0">
       <div class="w-8 h-8 bg-navy rounded-lg flex items-center justify-center">
-        <span class="text-white font-display font-extrabold text-sm">P</span>
+        <span class="text-white font-display font-extrabold text-sm">L</span>
       </div>
       <div class="leading-tight">
-        <span class="font-display font-extrabold text-navy text-[15px]">Prosphere Ball</span>
-        <span class="text-gold font-display font-bold text-[15px]"> Industries</span>
+        <span class="font-display font-extrabold text-navy text-[15px]">Legacy</span>
+        <span class="text-gold font-display font-bold text-[15px]"> Leather</span>
       </div>
     </a>
 
     {{-- Nav --}}
     <nav class="hidden lg:flex items-center gap-5">
       <a href="/"           class="nav-link">Home</a>
-      <a href="/designer" class="nav-link">Designer</a>
+      <a href="/inspiration" class="nav-link">Inspiration</a>
       <a href="/manufacturing" class="nav-link">Manufacturing</a>
       <a href="/oem" class="nav-link">OEM</a>
       <a href="/industry-solutions" class="nav-link">Industries</a>
@@ -181,8 +181,8 @@
 
     {{-- Right --}}
     <div class="flex items-center gap-2 shrink-0">
-      <a href="/designer" class="btn-gold px-4 py-2 text-xs uppercase tracking-wider">
-        ✦ Design Now
+      <a href="/inspiration" class="btn-gold px-4 py-2 text-xs uppercase tracking-wider">
+        ✦ INSPIRED CRAFT
       </a>
       <a href="{{ route('gallery.cart.index') }}" class="w-8 h-8 rounded-lg hover:bg-navy/5 flex items-center justify-center text-navy/60 relative">
   <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 5.4A1 1 0 006 20h14M17 20a1 1 0 110 2 1 1 0 010-2zm-8 0a1 1 0 110 2 1 1 0 010-2z"/></svg>
@@ -204,11 +204,11 @@ font-weight:800;
 font-size:80px;
 line-height:1.05;
 color:#1B2035;">
-        Your brand on the ball.<br/>
+        Your brand on the jacket.<br/>
         Our craftsmen behind it.
       </h1>
       <p class="text-gray-500 text-base leading-relaxed mb-8 max-w-xl">
-        Prosphere Ball Industries has been the silent OEM partner for sports retailers,
+        Legacy Leather has been the silent OEM partner for fashion retailers,
         e-commerce brands and distributors across Europe, North America and the Gulf
         since 2014.
       </p>
@@ -370,7 +370,7 @@ color:#1B2035;">Brands we've built behind.</h2>
           @if($cs->image_url)
             <img src="{{ $cs->image_url }}" alt="{{ $cs->client_name }}" class="w-full h-full object-cover opacity-70"/>
           @else
-            <div class="text-6xl">⚽</div>
+            <div class="text-6xl">🧥</div>
           @endif
           <div class="absolute top-3 left-3">
             <span class="bg-gold text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">{{ $cs->partnership_type }}</span>
@@ -388,7 +388,7 @@ color:#1B2035;">Brands we've built behind.</h2>
           @endif
           <div class="flex items-center justify-between">
             <span class="font-display font-extrabold text-gold text-lg">{{ number_format($cs->units_delivered) }}</span>
-            <span class="text-xs text-gray-400">units delivered</span>
+            <span class="text-xs text-gray-400">jackets delivered</span>
           </div>
         </div>
       </div>
@@ -400,12 +400,12 @@ color:#1B2035;">Brands we've built behind.</h2>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
   @php
   $fallbackCases = [
-    ['img'=>'b15.jpg','country'=>'Germany','industry'=>'Sports Retailer','client'=>'SportZone GmbH','type'=>'White Label','units'=>'120,000','result'=>'Launched their own football sub-brand across 240 retail stores with zero manufacturing investment.'],
-    ['img'=>'b07.jpg','country'=>'UAE','industry'=>'E-commerce Brand','client'=>'Al-Riyadi Sports','type'=>'Private Label','units'=>'48,000','result'=>'Built a premium PL football line in 38 days, now shipping to 12 GCC countries.'],
-    ['img'=>'b01.jpg','country'=>'USA','industry'=>'Sports Brand','client'=>'Fieldcraft Athletics','type'=>'OEM Manufacturing','units'=>'85,000','result'=>'Custom panel design and material spec — product launched at Dick\'s Sporting Goods.'],
-    ['img'=>'b14.jpg','country'=>'Australia','industry'=>'National Academy','client'=>'Football Victoria','type'=>'Custom Branding','units'=>'32,000','result'=>'Academy-branded training ball distributed to 800 schools nationwide.'],
-    ['img'=>'b11.jpg','country'=>'France','industry'=>'Distributor','client'=>'EuroFoot Distribution','type'=>'Full Package','units'=>'200,000','result'=>'Multi-year supply agreement. Design, produce, pack and ship under strict retailer compliance.'],
-    ['img'=>'b16.jpg','country'=>'Saudi Arabia','industry'=>'Sports Club','client'=>'Al-Saqr FC','type'=>'Club Edition OEM','units'=>'15,000','result'=>'Official club ball for 3 consecutive seasons. Stadium-spec quality with club crest printing.'],
+    ['img'=>'jacket31.jpg','country'=>'Germany','industry'=>'Fashion Retailer','client'=>'Berlin Leather Co.','type'=>'White Label','units'=>'18,000','result'=>'Launched their own leather jacket sub-brand across 85 retail stores with zero manufacturing investment.'],
+    ['img'=>'jacket32.jpg','country'=>'UAE','industry'=>'E-commerce Brand','client'=>'Al-Waha Fashion House','type'=>'Private Label','units'=>'9,500','result'=>'Built a premium PL leather jacket line in 35 days, now shipping to 12 GCC countries.'],
+    ['img'=>'jacket33.jpg','country'=>'USA','industry'=>'Fashion Brand','client'=>'Ironhide Apparel','type'=>'OEM Manufacturing','units'=>'22,000','result'=>'Custom panel design and hide selection — product launched at a major US department store chain.'],
+    ['img'=>'jacket72.jpg','country'=>'Australia','industry'=>'National Retail Chain','client'=>'Outback Leather Co.','type'=>'Custom Branding','units'=>'7,500','result'=>'Retailer-branded leather jacket collection distributed to 150 stores nationwide.'],
+    ['img'=>'jacket59.jpg','country'=>'France','industry'=>'Distributor','client'=>'EuroHide Distribution','type'=>'Full Package','units'=>'60,000','result'=>'Multi-year supply agreement. Design, produce, pack and ship under strict retailer compliance.'],
+    ['img'=>'jacket69.jpg','country'=>'Saudi Arabia','industry'=>'Fashion House','client'=>'Al-Noor Leather House','type'=>'Signature Edition OEM','units'=>'5,000','result'=>'Signature leather jacket collection for 3 consecutive seasons. Premium hides with custom embroidery.'],
   ];
   @endphp
   @foreach($fallbackCases as $cs)
@@ -430,7 +430,7 @@ color:#1B2035;">Brands we've built behind.</h2>
       <p class="text-sm text-gray-500 leading-relaxed mb-4 font-medium">{{ $cs['result'] }}</p>
       <div class="flex items-center justify-between pt-3 border-t border-gray-100">
         <span class="font-display text-gold text-xl" style="font-weight:900;">{{ $cs['units'] }}</span>
-        <span class="text-xs text-gray-400 font-semibold">units delivered</span>
+        <span class="text-xs text-gray-400 font-semibold">jackets delivered</span>
       </div>
     </div>
   </div>
@@ -441,11 +441,11 @@ color:#1B2035;">Brands we've built behind.</h2>
 </section>
 
 {{-- ════════════════════════════════════════════
-  WHY Prosphere BALL
+  WHY LEGACY LEATHER
 ════════════════════════════════════════════ --}}
 <section style="background:#EBE6DB;padding:72px 0">
   <div class="max-w-7xl mx-auto px-5">
-    <div class="eyebrow mb-3">Why Prosphere Ball</div>
+    <div class="eyebrow mb-3">Why Legacy Leather</div>
     <h2 style="
 font-family:'Manrope',sans-serif;
 font-weight:800;
@@ -457,7 +457,7 @@ color:#1B2035;">The OEM partner<br/>brands trust.</h2>
         ['num'=>'10+','label'=>'Years OEM Experience'],
         ['num'=>'400+','label'=>'Private Label Clients'],
         ['num'=>'50+','label'=>'Export Countries'],
-        ['num'=>'12K','label'=>'Balls Per Day Capacity'],
+        ['num'=>'3K','label'=>'Jackets Per Day Capacity'],
       ] as $stat)
       <div class="bg-white rounded-2xl p-6 border border-gray-100 text-center">
         <p class="font-display text-navy mb-1" style="font-size:42px;font-weight:900;">{{ $stat['num'] }}</p>
@@ -481,7 +481,7 @@ font-family:'Manrope',sans-serif;
 font-weight:800;
 font-size:80px;
 line-height:1.05;
-color:#1B2035;">Let's put your brand<br/>on the ball.</h5>
+color:#1B2035;">Let's put your brand<br/>on the jacket.</h5>
         <p class="text-gray-400 text-sm max-w-lg">Send us your brief today. Design proof within 24 hours. Physical sample in 5–7 days.</p>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -504,10 +504,10 @@ color:#1B2035;">Let's put your brand<br/>on the ball.</h5>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10">
       <div>
         <div class="flex items-center gap-2 mb-4">
-          <div class="w-8 h-8 bg-navy-light rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">T</span></div>
-          <span class="font-display font-extrabold text-white text-base">Prosphere Ball <span class="text-gold">Industries</span></span>
+          <div class="w-8 h-8 bg-navy-light rounded-lg flex items-center justify-center"><span class="text-white font-display font-extrabold text-sm">L</span></div>
+          <span class="font-display font-extrabold text-white text-base">Legacy <span class="text-gold">Leather</span></span>
         </div>
-        <p class="text-white/40 text-sm leading-relaxed mb-5">International custom football manufacturer &amp; exporter. OEM, private label and bulk production for clubs, academies and sports brands in 40+ countries.</p>
+        <p class="text-white/40 text-sm leading-relaxed mb-5">International custom leather jacket manufacturer &amp; exporter. OEM, private label and bulk production for retailers, brands and distributors in 40+ countries.</p>
         <div class="flex gap-2">
           @foreach(['ig','fb','li','yt','tw'] as $s)
           <a href="#" class="w-8 h-8 rounded-full bg-white/8 hover:bg-gold flex items-center justify-center text-white/50 hover:text-white text-[10px] font-bold uppercase transition-colors">{{ $s }}</a>
@@ -517,7 +517,7 @@ color:#1B2035;">Let's put your brand<br/>on the ball.</h5>
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">COMPANY</h4>
         <ul class="space-y-2.5">
-          @foreach([['Brand Story','brand-story'], ['Manufacturing','manufacturing'], ['Innovation Lab','innovation'], ['Certifications','certifications'], ['Global Projects','global-projects']] as $item)
+          @foreach([['Brand Story','brand-story'], ['Manufacturing','manufacturing'], ['Explore Our Brand','inspiration'], ['Certifications','certifications'], ['Global Projects','global-projects']] as $item)
           <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
           @endforeach
         </ul>
@@ -526,11 +526,11 @@ color:#1B2035;">Let's put your brand<br/>on the ball.</h5>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">Business</h4>
         <ul class="space-y-2.5">
           @foreach([
-  ['Custom Designer','designer'],
+  ['Inspiration','inspiration'],
   ['OEM & Private Label', 'oem'],
   ['Industry Solutions', 'industry-solutions'],
   ['Distributor Portal', 'distributors'],
-  ['Compare Footballs', 'compare'],
+  ['Compare Jackets', 'compare'],
 ] as $item)
 <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
 @endforeach
@@ -539,14 +539,14 @@ color:#1B2035;">Let's put your brand<br/>on the ball.</h5>
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">Global Office</h4>
         <address class="not-italic text-white/40 text-sm space-y-2">
-          <p>Prosphere Ball Industrial Park,<br/>Sialkot, Pakistan</p>
+          <p>Legacy Leather Industrial Park,<br/>Sialkot, Pakistan</p>
           <p><a href="tel:+9230000000" class="hover:text-white transition-colors">+92 300 000 0000</a></p>
-          <p><a href="mailto:export@prospherballindustries.com" class="hover:text-white transition-colors">export@prospherballindustries.com</a></p>
+          <p><a href="mailto:export@legacyleather.com" class="hover:text-white transition-colors">export@legacyleather.com</a></p>
         </address>
       </div>
     </div>
     <div class="border-t border-white/8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="text-white/30 text-xs">© {{ date('Y') }} Titan Ball Industries. All rights reserved.</p>
+      <p class="text-white/30 text-xs">© {{ date('Y') }} Legacy Leather. All rights reserved.</p>
       <div class="flex gap-4">
         <a href="#" class="text-white/30 hover:text-white/60 text-xs transition-colors">Crafted in Sialkot</a>
         <a href="#" class="text-white/30 hover:text-white/60 text-xs transition-colors">Product Standards</a>
@@ -617,9 +617,9 @@ color:#1B2035;">Let's put your brand<br/>on the ball.</h5>
           </select>
         </div>
         <div>
-          <label class="form-label">Ball Type</label>
-          <select name="ball_type" class="form-input form-select">
-            @foreach($ballTypes as $key => $label)
+          <label class="form-label">Jacket Type</label>
+          <select name="jacket_type" class="form-input form-select">
+            @foreach($jacketTypes as $key => $label)
             <option value="{{ $key }}">{{ $label }}</option>
             @endforeach
           </select>

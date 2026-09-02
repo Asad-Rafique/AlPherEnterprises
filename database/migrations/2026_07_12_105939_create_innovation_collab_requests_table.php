@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('company')->nullable();
             $table->string('country')->nullable();
-            $table->string('project_type')->nullable(); // custom_ball, oem, research
+            $table->string('project_type')->nullable(); 
             $table->text('message')->nullable();
             $table->enum('status', ['new','reviewing','accepted','declined'])->default('new');
             $table->string('reference_code', 14)->unique()->nullable();

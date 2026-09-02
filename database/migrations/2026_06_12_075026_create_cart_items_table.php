@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('session_id')->index();
             $table->foreignId('product_id')->constrained()->onDelete('cascade');
             $table->integer('quantity')->default(1);
-            $table->string('size')->default('5');
+            $table->string('size')->default('M');
             $table->decimal('unit_price', 8, 2);
             $table->timestamps();
         });

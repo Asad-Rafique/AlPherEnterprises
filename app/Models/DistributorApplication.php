@@ -16,13 +16,13 @@ class DistributorApplication extends Model
         'email',
         'phone',
         'country_territory',
-        'years_in_sports_retail',
+        'years_in_fashion_retail',
         'business_details',
         'status',
     ];
 
     protected $casts = [
-        'years_in_sports_retail' => 'integer',
+        'years_in_fashion_retail' => 'integer',
     ];
 
     /**

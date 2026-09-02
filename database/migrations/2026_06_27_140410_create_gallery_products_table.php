@@ -22,8 +22,8 @@ return new class extends Migration {
             $table->boolean('in_stock')->default(true);
             $table->integer('stock_count')->default(30);
             $table->text('description')->nullable();
-            $table->string('material')->default('Premium PU');
-            $table->string('size')->default('5');
+            $table->string('material')->default('Genuine Leather');
+            $table->string('size')->default('M');
             $table->boolean('is_featured')->default(false);
             $table->integer('sort_order')->default(0);
             $table->timestamps();

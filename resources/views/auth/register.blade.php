@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@section('title', 'Sign Up — Prosphere Football')
+@section('title', 'Sign Up — Legacy Leathers')
 @section('content')
 
 <main class="max-w-md mx-auto px-5 py-16">
   <div class="text-center mb-8">
     <h1 class="font-display font-black text-navy text-3xl mb-2">Create your account</h1>
-    <p class="text-gray-400 text-sm">Join Prosphere Football to track orders and save designs.</p>
+    <p class="text-gray-400 text-sm">Join legacy leathers to track orders and save designs.</p>
   </div>
 
   <div class="bg-white rounded-2xl border border-gray-100 p-8">

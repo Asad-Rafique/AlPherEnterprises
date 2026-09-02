@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'All Products — Prosphere Football')
+@section('title', 'All Products — legacy leathers')
 @section('content')
 
 <section class="bg-cream py-12">

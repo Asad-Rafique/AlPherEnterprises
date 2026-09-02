@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('partner_types', function (Blueprint $table) {
             $table->id();
-            $table->string('key')->unique();  // sports_retailer, importer, distributor, online_reseller
+            $table->string('key')->unique(); 
             $table->string('icon')->default('store');
             $table->string('title');
             $table->text('description');

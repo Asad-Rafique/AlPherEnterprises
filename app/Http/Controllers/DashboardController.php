@@ -1,33 +1,36 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\GalleryOrder;
 use App\Models\SavedDesign;
 use App\Models\WishlistItem;
-use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $user = Auth::user();
+        $latestOrder = GalleryOrder::with('items')
+            ->latest('created_at')
+            ->first();
 
-        $orders = GalleryOrder::with('items')
-            ->where('user_id', $user->id)
-            ->orderByDesc('created_at')
-            ->get();
-
-        $savedDesigns = SavedDesign::where('user_id', $user->id)
-            ->orderByDesc('created_at')
+        $savedDesigns = SavedDesign::latest('created_at')
             ->get();
 
         $wishlist = WishlistItem::with('product')
-            ->where('user_id', $user->id)
-            ->orderByDesc('created_at')
+            ->latest('created_at')
             ->get();
 
-        $inTransitCount = $orders->whereIn('status', ['in_production', 'shipped'])->count();
+        $inTransitCount = $latestOrder
+            ? ($latestOrder->status === 'in_production' ||
+               $latestOrder->status === 'shipped' ? 1 : 0)
+            : 0;
 
-        return view('account.dashboard', compact('user', 'orders', 'savedDesigns', 'wishlist', 'inTransitCount'));
+        return view('account.dashboard', compact(
+            'latestOrder',
+            'savedDesigns',
+            'wishlist',
+            'inTransitCount'
+        ));
     }
 }

@@ -12,8 +12,8 @@ return new class extends Migration
             $table->id();
             $table->string('session_id')->index();
 
-            // Ball base
-            $table->enum('base_type', ['pro_match','training','club','premium'])->default('pro_match');
+            // Product base
+            $table->enum('product_type', ['leather_jacket', 'bomber', 'biker', 'racer'])->default('leather_jacket');
 
             // Colors
             $table->string('primary_color',   7)->default('#E87722'); // hex
@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('accent_color',    7)->default('#C9972A');
 
             // Pattern
-            $table->enum('pattern', ['hexagon','classic','stripes','diamond','wave','geo'])->default('hexagon');
+            $table->enum('pattern', ['plain', 'quilted', 'striped', 'textured'])->default('plain');
 
             // Logo / Name
             $table->string('logo_monogram', 5)->nullable();   // e.g. "KC"

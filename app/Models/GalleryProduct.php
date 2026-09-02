@@ -20,16 +20,9 @@ class GalleryProduct extends Model {
     public static function categoryLabel($key)
 {
     return match($key) {
-        'match' => 'Match',
-        'training' => 'Training',
-        'club' => 'Club',
-        'academy' => 'Academy',
-        'premium' => 'Premium',
-        'tournament' => 'Tournament',
-        'promotional' => 'Promotional',
-        'futsal' => 'Futsal',
-        'mini' => 'Mini',
-        'signature' => 'Signature',
+        'men' => 'Men',
+        'women' => 'Women',
+        'kids' => 'Kids',
         default => ucfirst($key),
     };
 }

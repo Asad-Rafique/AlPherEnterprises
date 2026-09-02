@@ -28,9 +28,13 @@ return new class extends Migration
                 'full_package',
             ])->default('private_label');
 
-            $table->enum('ball_type', [
-                'match', 'training', 'club', 'futsal', 'mini', 'all',
-            ])->default('match');
+            $table->enum('product_type', [
+    'leather_jackets',
+    'bomber_jackets',
+    'biker_jackets',
+    'racer_jackets',
+    'all',
+])->default('leather_jackets');
 
             $table->integer('annual_volume')->nullable();   // estimated units/year
             $table->integer('first_order_qty')->nullable(); // first order quantity

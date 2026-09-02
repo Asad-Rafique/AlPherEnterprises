@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use PhpParser\Lexer\TokenEmulator\VoidCastEmulator;
 
 return new class extends Migration
 {
@@ -19,7 +20,7 @@ return new class extends Migration
         });
     }
 
-    public function down(): void
+    public function down(): Void
     {
         Schema::dropIfExists('brand_stats');
     }

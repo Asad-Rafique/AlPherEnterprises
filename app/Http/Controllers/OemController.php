@@ -18,28 +18,28 @@ class OemController extends Controller
             [
                 'icon'  => '🏭',
                 'title' => 'OEM Manufacturing',
-                'desc'  => 'Full production to your technical specs — materials, panels, weight, bounce, pressure.',
+                'desc'  => 'Full production to your technical specs — hides, panels, lining, hardware, stitching.',
             ],
             [
                 'icon'  => '🏷️',
                 'title' => 'White Label Production',
-                'desc'  => 'Sell our proven designs under your own brand with zero R&D cost.',
+                'desc'  => 'Sell our proven leather jacket designs under your own brand with zero R&D cost.',
             ],
             [
                 'icon'  => '🎨',
                 'title' => 'Custom Branding',
-                'desc'  => 'Logos, sponsor placements, custom names, neck prints and stitched crests.',
+                'desc'  => 'Logos, embossed crests, custom labels, neck tags and stitched monograms.',
             ],
             [
                 'icon'  => '📦',
                 'title' => 'Private Label Packaging',
-                'desc'  => 'Retail-ready boxes, hang-tags, bar codes, multi-language manuals — your brand throughout.',
+                'desc'  => 'Retail-ready garment bags, hang-tags, bar codes, multi-language care labels — your brand throughout.',
             ],
         ];
 
         $specs = [
             ['label' => 'Minimum Order Quantity (MOQ)',  'value' => '300 units per design'],
-            ['label' => 'Production Capacity',           'value' => '12,000 balls / day'],
+            ['label' => 'Production Capacity',           'value' => '3,000 jackets / day'],
             ['label' => 'Standard Lead Time',            'value' => '15–25 days post sample approval'],
             ['label' => 'Sample Lead Time',              'value' => '5–7 days'],
             ['label' => 'Payment Terms',                 'value' => '30% advance · 70% before shipment · LC accepted'],
@@ -49,9 +49,9 @@ class OemController extends Controller
         $process = [
             ['step'=>'01','title'=>'Brief & NDA',       'desc'=>'Share your brand assets and requirements. We sign NDA on first contact.'],
             ['step'=>'02','title'=>'Design Proof',       'desc'=>'Digital mockup delivered within 24 hours. Unlimited revisions.'],
-            ['step'=>'03','title'=>'Physical Sample',    'desc'=>'Sample ball shipped in 5–7 days for your approval.'],
-            ['step'=>'04','title'=>'Production Run',     'desc'=>'Full production begins after sample sign-off. 12,000 balls/day capacity.'],
-            ['step'=>'05','title'=>'QC & Packing',       'desc'=>'Every ball passes 12-point quality inspection and branded packaging.'],
+            ['step'=>'03','title'=>'Physical Sample',    'desc'=>'Sample jacket shipped in 5–7 days for your approval.'],
+            ['step'=>'04','title'=>'Production Run',     'desc'=>'Full production begins after sample sign-off. 3,000 jackets/day capacity.'],
+            ['step'=>'05','title'=>'QC & Packing',       'desc'=>'Every jacket passes 12-point quality inspection and branded packaging.'],
             ['step'=>'06','title'=>'Export & Delivery',  'desc'=>'Air or sea freight with full export documentation. Door-to-door tracking.'],
         ];
 
@@ -63,11 +63,11 @@ class OemController extends Controller
         ];
 
         $partnershipTypes = OemInquiry::partnershipTypes();
-        $ballTypes        = OemInquiry::ballTypes();
+        $jacketTypes      = OemInquiry::jacketTypes();
 
         return view('oem.index', compact(
             'caseStudies','services','specs','process','benefits',
-            'partnershipTypes','ballTypes'
+            'partnershipTypes','jacketTypes'
         ));
     }
 
@@ -82,7 +82,7 @@ class OemController extends Controller
             'phone'            => 'nullable|string|max:50',
             'website'          => 'nullable|url|max:255',
             'partnership_type' => 'required|in:white_label,private_label,oem_manufacturing,custom_branding,full_package',
-            'ball_type'        => 'nullable|in:match,training,club,futsal,mini,all',
+            'jacket_type'      => 'nullable|in:biker,bomber,aviator,trench,varsity,all',
             'annual_volume'    => 'nullable|integer|min:300',
             'first_order_qty'  => 'nullable|integer|min:300',
             'needs_nda'        => 'nullable|boolean',

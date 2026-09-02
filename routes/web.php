@@ -9,6 +9,7 @@ use App\Http\Controllers\DesignerController;
 use App\Http\Controllers\OemController;
 use App\Http\Controllers\ManufacturingController;
 use App\Http\Controllers\IndustriesController;
+use App\Http\Controllers\IndustryQuoteRequestController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\ContactController;
@@ -24,6 +25,26 @@ use App\Http\Controllers\GalleryCartController2;
 use App\Http\Controllers\GalleryCheckoutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AuthController;
+
+use App\Http\Controllers\InspirationController;
+use App\Http\Controllers\Admin\InspirationStoryController;
+use App\Http\Controllers\Admin\JourneyTimelineController;
+use App\Http\Controllers\Admin\CraftProcessController;
+use App\Http\Controllers\Admin\InspirationCategoryController;
+use App\Http\Controllers\Admin\InspirationGalleryController;
+
+// ── FRONTEND ─────────────────────────────────────────────
+Route::get('/inspiration', [InspirationController::class, 'index'])->name('inspiration');
+
+// ── ADMIN (protect with your auth/admin middleware as needed) ──
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('inspiration-stories', InspirationStoryController::class);
+    Route::resource('journey-timelines', JourneyTimelineController::class);
+    Route::resource('craft-processes', CraftProcessController::class);
+    Route::resource('inspiration-categories', InspirationCategoryController::class);
+    Route::resource('inspiration-gallery', InspirationGalleryController::class);
+});
+
 
 /*
 |--------------------------------------------------------------------------
@@ -133,6 +154,11 @@ Route::get('/industry-solutions', [IndustriesController::class, 'index'])
 
 Route::post('/industry-solutions/quote', [IndustriesController::class, 'quote'])
     ->name('industries.quote');
+    // ======================================================
+// INDUSTRY QUOTE REQUEST
+// ======================================================
+Route::post('/industry-quote-request', [IndustryQuoteRequestController::class, 'store'])
+    ->name('industry-quote-request.store');
 
 
 // ======================================================

@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('company')->nullable();
             $table->string('country')->nullable();
-            $table->string('industry_type');   // football_clubs, academies, sports_brands, retailers, events
+            $table->string('industry_type');   
             $table->integer('quantity')->nullable();
             $table->text('message')->nullable();
             $table->enum('status', ['new','reviewing','quoted','closed'])->default('new');

@@ -12,10 +12,7 @@ class GalleryController extends Controller {
         }
         $products = $query->get();
         $categories = [
-    'all'=>'All','match'=>'Match','training'=>'Training',
-    'club'=>'Club','academy'=>'Academy','premium'=>'Premium',
-    'tournament'=>'Tournament','promotional'=>'Promotional',
-    'futsal'=>'Futsal','mini'=>'Mini','signature'=>'Signature'
+            'all'=>'All','men'=>'Men','women'=>'Women','kids'=>'Kids'
         ];
         return view('gallery.index', compact('products', 'categories', 'category'));
     }

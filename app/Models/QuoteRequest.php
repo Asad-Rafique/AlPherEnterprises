@@ -10,8 +10,15 @@ class QuoteRequest extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'email', 'company', 'country', 'phone',
-        'ball_type', 'quantity', 'message', 'status',
+        'name',
+        'email',
+        'company',
+        'country',
+        'phone',
+        'jacket_type',
+        'quantity',
+        'message',
+        'status',
     ];
 
     protected $casts = [

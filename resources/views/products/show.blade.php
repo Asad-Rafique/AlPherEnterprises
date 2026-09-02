@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $product->name . ' — Prosphere Football')
+@section('title', $product->name . ' — legacy leathers')
 
 @section('content')
 

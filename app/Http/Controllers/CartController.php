@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CartItem;
-use App\Models\Product;
+use App\Models\GalleryProduct;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
@@ -23,32 +23,38 @@ class CartController extends Controller
 
         $subtotal = $items->sum(fn($i) => $i->unit_price * $i->quantity);
         $shipping = $subtotal >= 200 ? 0 : 15;
-        $total    = $subtotal + $shipping;
+        $total = $subtotal + $shipping;
 
-        return view('cart.index', compact('items', 'subtotal', 'shipping', 'total'));
+        return view('cart.index', compact(
+            'items',
+            'subtotal',
+            'shipping',
+            'total'
+        ));
     }
 
-    /** POST /cart/add — add item (AJAX) */
+    /** POST /cart/add — add item */
     public function add(Request $request): JsonResponse
     {
         $request->validate([
-            'product_id' => 'required|exists:products,id',
-            'quantity'   => 'integer|min:1|max:50',
-            'size'       => 'nullable|in:3,4,5',
+            'product_id' => 'required|exists:gallery_products,id',
+            'quantity'   => 'nullable|integer|min:1|max:50',
+            'size'       => 'nullable|string|max:20',
         ]);
 
-        $product  = Product::findOrFail($request->product_id);
-        $sid      = $this->sessionId();
-        $size     = $request->size ?? $product->size ?? '5';
-        $qty      = $request->quantity ?? 1;
+        $product = GalleryProduct::findOrFail($request->product_id);
+
+        $sid = $this->sessionId();
+        $size = $request->size ?? $product->size ?? 'M';
+        $qty = $request->quantity ?? 1;
 
         $item = CartItem::firstOrNew([
-            'session_id' => $sid,
-            'product_id' => $product->id,
-            'size'       => $size,
+            'session_id'         => $sid,
+            'gallery_product_id' => $product->id,
+            'size'               => $size,
         ]);
 
-        $item->quantity   = ($item->exists ? $item->quantity : 0) + $qty;
+        $item->quantity = ($item->exists ? $item->quantity : 0) + $qty;
         $item->unit_price = $product->price;
         $item->save();
 
@@ -61,19 +67,27 @@ class CartController extends Controller
         ]);
     }
 
-    /** PATCH /cart/{item}/update — change quantity (AJAX) */
+    /** PATCH /cart/{item}/update — change quantity */
     public function update(Request $request, CartItem $item): JsonResponse
     {
-        $request->validate(['quantity' => 'required|integer|min:0|max:50']);
+        $request->validate([
+            'quantity' => 'required|integer|min:0|max:50',
+        ]);
 
         if ($request->quantity == 0) {
             $item->delete();
         } else {
-            $item->update(['quantity' => $request->quantity]);
+            $item->update([
+                'quantity' => $request->quantity,
+            ]);
         }
 
-        $sid      = $this->sessionId();
-        $items    = CartItem::with('product')->where('session_id', $sid)->get();
+        $sid = $this->sessionId();
+
+        $items = CartItem::with('product')
+            ->where('session_id', $sid)
+            ->get();
+
         $subtotal = $items->sum(fn($i) => $i->unit_price * $i->quantity);
         $shipping = $subtotal >= 200 ? 0 : 15;
 
@@ -87,20 +101,31 @@ class CartController extends Controller
         ]);
     }
 
-    /** DELETE /cart/{item}/remove — remove item (AJAX) */
+    /** DELETE /cart/{item}/remove — remove item */
     public function remove(CartItem $item): JsonResponse
     {
         $sid = $this->sessionId();
+
         $item->delete();
+
         $count = CartItem::where('session_id', $sid)->sum('quantity');
 
-        return response()->json(['success' => true, 'cart_count' => $count]);
+        return response()->json([
+            'success'    => true,
+            'cart_count' => $count,
+        ]);
     }
 
-    /** GET /cart/count — badge count (AJAX) */
+    /** GET /cart/count — cart badge count */
     public function count(): JsonResponse
     {
-        $count = CartItem::where('session_id', $this->sessionId())->sum('quantity');
-        return response()->json(['count' => $count]);
+        $count = CartItem::where(
+            'session_id',
+            $this->sessionId()
+        )->sum('quantity');
+
+        return response()->json([
+            'count' => $count,
+        ]);
     }
 }

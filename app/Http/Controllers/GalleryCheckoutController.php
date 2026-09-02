@@ -1,19 +1,23 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\GalleryCartItem;
 use App\Models\GalleryOrder;
 use App\Models\GalleryOrderItem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class GalleryCheckoutController extends Controller
 {
-    private function sid(Request $request) {
+    private function sid(Request $request)
+    {
         return $request->session()->get('gallery_cart_sid');
     }
 
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
         $items = GalleryCartItem::with('product')
             ->where('session_id', $this->sid($request))
             ->get();
@@ -22,12 +26,15 @@ class GalleryCheckoutController extends Controller
             return redirect()->route('gallery.cart.index');
         }
 
-        $subtotal = $items->sum(fn($i) => $i->unit_price * $i->quantity);
+        $subtotal = $items->sum(
+            fn($i) => $i->unit_price * $i->quantity
+        );
 
         return view('gallery.checkout.index', compact('items', 'subtotal'));
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         $request->validate([
             'email'      => 'required|email',
             'phone'      => 'nullable|string',
@@ -40,28 +47,50 @@ class GalleryCheckoutController extends Controller
         ]);
 
         $sid = $this->sid($request);
-        $items = GalleryCartItem::with('product')->where('session_id', $sid)->get();
+
+        $items = GalleryCartItem::with('product')
+            ->where('session_id', $sid)
+            ->get();
 
         if ($items->isEmpty()) {
-            return response()->json(['success' => false, 'message' => 'Cart is empty'], 422);
+            return response()->json([
+                'success' => false,
+                'message' => 'Cart is empty'
+            ], 422);
         }
 
-        $subtotal = $items->sum(fn($i) => $i->unit_price * $i->quantity);
+        $subtotal = $items->sum(
+            fn($i) => $i->unit_price * $i->quantity
+        );
+
+        /*
+        |--------------------------------------------------------------------------
+        | Create Order
+        |--------------------------------------------------------------------------
+        | If the customer is logged in, their user ID will be saved with
+        | the order. This allows the dashboard to show their own history.
+        */
 
         $order = GalleryOrder::create([
-            'order_number' => 'PF-' . strtoupper(Str::random(8)),
+            'user_id'      => Auth::id(),
+
+            'order_number' => 'LL-' . strtoupper(Str::random(8)),
             'session_id'   => $sid,
+
             'email'        => $request->email,
             'phone'        => $request->phone,
+
             'first_name'   => $request->first_name,
             'last_name'    => $request->last_name,
+
             'address'      => $request->address,
             'city'         => $request->city,
             'state'        => $request->state,
             'zip'          => $request->zip,
+
             'subtotal'     => $subtotal,
             'total'        => $subtotal,
-            'status'       => 'pending',
+            'status'       => 'processing',
         ]);
 
         foreach ($items as $item) {
@@ -79,12 +108,22 @@ class GalleryCheckoutController extends Controller
         return response()->json([
             'success' => true,
             'order_number' => $order->order_number,
-            'redirect' => route('gallery.checkout.success', $order->order_number),
+            'redirect' => route(
+                'gallery.checkout.success',
+                $order->order_number
+            ),
         ]);
     }
 
-    public function success($orderNumber) {
-        $order = GalleryOrder::with('items')->where('order_number', $orderNumber)->firstOrFail();
-        return view('gallery.checkout.success', compact('order'));
+    public function success($orderNumber)
+    {
+        $order = GalleryOrder::with('items')
+            ->where('order_number', $orderNumber)
+            ->firstOrFail();
+
+        return view(
+            'gallery.checkout.success',
+            compact('order')
+        );
     }
 }

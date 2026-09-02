@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Global Projects — Prosphere Football</title>
+<title>Global Projects — Legacy Leather</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -158,9 +158,9 @@
   .proj-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.1);transform:translateY(-3px)}
   .proj-card:hover .proj-img{transform:scale(1.05)}
 
-  /* PROSPHERE ribbon */
+  /* LEGACY LEATHER ribbon */
   .card-ribbon{position:absolute;top:0;left:0;width:70px;height:70px;overflow:hidden;pointer-events:none}
-  .card-ribbon::before{content:'PROSPHERE';position:absolute;top:14px;left:-20px;width:88px;text-align:center;background:linear-gradient(135deg,#C9972A,#E0AC30);color:#fff;font-size:7px;font-weight:800;letter-spacing:.1em;padding:4px 0;transform:rotate(-45deg);transform-origin:center}
+  .card-ribbon::before{content:'LEGACY';position:absolute;top:14px;left:-20px;width:88px;text-align:center;background:linear-gradient(135deg,#C9972A,#E0AC30);color:#fff;font-size:7px;font-weight:800;letter-spacing:.1em;padding:4px 0;transform:rotate(-45deg);transform-origin:center}
 
   .proj-img-wrap{position:relative;overflow:hidden;height:180px;background:#F8F4EE}
   .proj-img{width:100%;height:100%;object-fit:contain;padding:20px;transition:transform .35s ease;display:block}
@@ -197,11 +197,11 @@
 
 {{-- ANNOUNCE --}}
 <div class="announce">
-  <span class="left">WORLDWIDE EXPORT · FIFA-GRADE MANUFACTURING</span>
+  <span class="left">WORLDWIDE EXPORT · PREMIUM LEATHER CRAFTSMANSHIP</span>
   <div class="right">
     <span>EN · USD</span>
     <span>+92 300 000 0000</span>
-    <span>export@prospherefootball.com</span>
+    <span>export@legacyleather.com</span>
   </div>
 </div>
 
@@ -209,15 +209,15 @@
 <header class="topbar">
   <div class="nav-inner">
     <a href="/" class="logo-wrap">
-      <div class="logo-icon"><span>P</span></div>
+      <div class="logo-icon"><span>L</span></div>
       <div class="logo-text">
-        <div class="t1">PROSPHERE <span class="g">FOOTBALL</span></div>
+        <div class="t1">LEGACY <span class="g">LEATHER</span></div>
         <div class="t2">Global Custom Manufacturing</div>
       </div>
     </a>
     <nav class="nav-links hidden lg:flex">
       <a href="/"              class="nav-link">Home</a>
-      <a href="/designer"    class="nav-link">Designer</a>
+      <a href="/inspiration"    class="nav-link">Inspiration</a>
       <a href="/manufacturing" class="nav-link">Manufacturing</a>
       <a href="/oem"           class="nav-link">OEM</a>
       <a href="/industry-solutions" class="nav-link">Industries</a>
@@ -254,7 +254,7 @@ font-weight:800;
 font-size:80px;
 line-height:1.05;
 color:#1B2035;">
-      Real footballs.
+      Real jackets.
     </h1>
     <h1 style="
 font-family:'Manrope',sans-serif;
@@ -262,7 +262,7 @@ font-weight:800;
 font-size:80px;
 line-height:1.05;
 color:#1B2035;">
-      Real teams, worldwide.
+      Real brands, worldwide.
     </h1>
     <p style="font-size:13px;color:#888;max-width:480px;line-height:1.7;font-weight:400">
       A snapshot of recent international projects — every product shipped, every
@@ -436,14 +436,14 @@ color:#1B2035;">
     @foreach($projects as $proj)
     <a href="#" class="proj-card">
       <div class="proj-img-wrap" style="position:relative">
-        {{-- PROSPHERE ribbon --}}
+        {{-- LEGACY LEATHER ribbon --}}
         <div class="card-ribbon"></div>
 
         <img src="{{ asset('images/' . $proj->image) }}"
              alt="{{ $proj->client_name }}"
              class="proj-img"
              loading="lazy"
-             onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#1A1F2E,#252D48)';this.parentElement.innerHTML+='<div style=\'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:48px\'>⚽</div>'"/>
+             onerror="this.onerror=null;this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#1A1F2E,#252D48)';this.parentElement.innerHTML+='<div style=\'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:48px\'>🧥</div>'"/>
       </div>
       <div class="proj-info">
         <div class="proj-country">
@@ -460,7 +460,7 @@ color:#1B2035;">
     {{-- Fallback if empty --}}
     @if($projects->isEmpty())
     <div style="grid-column:1/-1;text-align:center;padding:80px 20px;background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,.06)">
-      <div style="font-size:48px;margin-bottom:12px">⚽</div>
+      <div style="font-size:48px;margin-bottom:12px">🧥</div>
       <p style="color:#aaa;font-size:14px">No projects found. Run <code style="background:#f0f0f0;padding:2px 6px;border-radius:4px">php artisan db:seed</code></p>
     </div>
     @endif
@@ -476,15 +476,15 @@ color:#1B2035;">
       <div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
           <div style="width:38px;height:38px;background:rgba(255,255,255,.1);border-radius:9px;display:flex;align-items:center;justify-content:center">
-            <span style="color:#C9972A;font-family:'DM Sans',sans-serif;font-weight:900;font-size:17px">P</span>
+            <span style="color:#C9972A;font-family:'DM Sans',sans-serif;font-weight:900;font-size:17px">L</span>
           </div>
           <div>
-            <span style="font-family:'DM Sans',sans-serif;font-weight:900;font-size:15px;color:#fff">PROSPHERE </span>
-            <span style="font-family:'DM Sans',sans-serif;font-weight:900;font-size:15px;color:#C9972A">FOOTBALL</span>
+            <span style="font-family:'DM Sans',sans-serif;font-weight:900;font-size:15px;color:#fff">LEGACY </span>
+            <span style="font-family:'DM Sans',sans-serif;font-weight:900;font-size:15px;color:#C9972A">LEATHER</span>
           </div>
         </div>
         <p style="color:rgba(255,255,255,.4);font-size:13px;line-height:1.75;margin-bottom:20px;max-width:320px">
-          We manufacture custom football solutions for clubs, academies, sports brands, distributors, and international buyers worldwide. OEM, private label and bulk production across 40+ countries.
+          We manufacture custom leather jacket solutions for retailers, boutiques, fashion brands, distributors, and international buyers worldwide. OEM, private label and bulk production across 40+ countries.
         </p>
         <div style="display:flex;gap:8px">
           @foreach([
@@ -521,11 +521,11 @@ color:#1B2035;">
         <h4 style="font-family:'DM Sans',sans-serif;font-weight:800;color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px">Business</h4>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
           @foreach([
-  ['Custom Designer','designer'],
+  ['Inspiration','inspiration'],
   ['OEM & Private Label', 'oem'],
   ['Industry Solutions', 'industries'],
   ['Distributor Portal', 'distributors'],
-  ['Compare Footballs', 'compare'],
+  ['Compare Jackets', 'compare'],
 ] as $item)
 <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
 @endforeach
@@ -537,7 +537,7 @@ color:#1B2035;">
         <div style="display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;align-items:flex-start;gap:8px">
             <svg style="width:16px;height:16px;color:#C9972A;stroke:#C9972A;flex-shrink:0;margin-top:2px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span style="color:rgba(255,255,255,.4);font-size:13px;line-height:1.6;font-weight:500">Prosphere Industrial Park,<br/>Sialkot, Pakistan</span>
+            <span style="color:rgba(255,255,255,.4);font-size:13px;line-height:1.6;font-weight:500">Legacy Leather Industrial Park,<br/>Sialkot, Pakistan</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <svg style="width:16px;height:16px;color:#C9972A;stroke:#C9972A;flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
@@ -545,14 +545,14 @@ color:#1B2035;">
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <svg style="width:16px;height:16px;color:#C9972A;stroke:#C9972A;flex-shrink:0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            <a href="mailto:export@prospherefootball.com" style="color:rgba(255,255,255,.4);font-size:13px;text-decoration:none;font-weight:500">export@prospherefootball.com</a>
+            <a href="mailto:export@legacyleather.com" style="color:rgba(255,255,255,.4);font-size:13px;text-decoration:none;font-weight:500">export@legacyleather.com</a>
           </div>
         </div>
       </div>
     </div>
 
     <div style="border-top:1px solid rgba(255,255,255,.08);padding:16px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-      <p style="color:rgba(255,255,255,.3);font-size:12px;font-weight:500">© {{ date('Y') }} Prosphere Football. All rights reserved.</p>
+      <p style="color:rgba(255,255,255,.3);font-size:12px;font-weight:500">© {{ date('Y') }} Legacy Leather. All rights reserved.</p>
       <p style="color:rgba(255,255,255,.3);font-size:12px;font-weight:500">Crafted in Sialkot · Trusted Worldwide</p>
     </div>
   </div>

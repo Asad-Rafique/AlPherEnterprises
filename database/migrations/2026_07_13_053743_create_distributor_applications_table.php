@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('phone');
             $table->string('country_territory');          // Country / territory requested
-            $table->unsignedSmallInteger('years_in_sports_retail')->nullable();
+            $table->unsignedSmallInteger('years_in_retail')->nullable();
             $table->text('business_details')->nullable(); // "Tell us about your business"
             $table->enum('status', ['pending', 'in_review', 'approved', 'rejected'])
                   ->default('pending');

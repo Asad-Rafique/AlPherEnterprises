@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Industry Solutions — Prosphere Football</title>
+<title>Industry Solutions — Legacy Leather</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -62,9 +62,9 @@
   .sol-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s ease}
   .sol-card:hover .sol-img-wrap img{transform:scale(1.04)}
 
-  /* PROSPHERE RIBBON */
+  /* LEGACY LEATHER RIBBON */
   .ribbon{position:absolute;top:0;left:0;width:80px;height:80px;overflow:hidden;z-index:5;pointer-events:none}
-  .ribbon::before{content:'PROSPHERE';position:absolute;top:17px;left:-22px;width:100px;text-align:center;background:linear-gradient(135deg,#C9972A,#E0AD3A);color:#fff;font-size:7.5px;font-weight:800;letter-spacing:.1em;padding:5px 0;transform:rotate(-45deg);transform-origin:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .ribbon::before{content:'LEGACY';position:absolute;top:17px;left:-22px;width:100px;text-align:center;background:linear-gradient(135deg,#C9972A,#E0AD3A);color:#fff;font-size:7.5px;font-weight:800;letter-spacing:.1em;padding:5px 0;transform:rotate(-45deg);transform-origin:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 
   /* IMG RIGHT — ribbon on right side */
   .sol-card.img-right .ribbon{left:auto;right:0}
@@ -140,10 +140,10 @@
 
 {{-- ANNOUNCE --}}
 <div class="announce">
-  <span>WORLDWIDE EXPORT · FIFA-GRADE MANUFACTURING</span>
+  <span>WORLDWIDE EXPORT · PREMIUM LEATHER CRAFTSMANSHIP</span>
   <span>EN · USD</span>
   <span>+92 300 000 0000</span>
-  <span>export@prospherefootball.com</span>
+  <span>export@legacyleather.com</span>
 </div>
 
 {{-- NAV --}}
@@ -151,16 +151,16 @@
   <div class="max-w-7xl mx-auto px-5 flex items-center justify-between h-14 gap-5">
     <a href="/" class="flex items-center gap-2.5 shrink-0">
       <div class="w-8 h-8 bg-navy rounded-lg flex items-center justify-center">
-        <span class="text-white font-display font-extrabold text-sm">P</span>
+        <span class="text-white font-display font-extrabold text-sm">L</span>
       </div>
       <div class="leading-tight">
-        <div class="font-display font-extrabold text-navy text-[15px] leading-none">PROSPHERE</div>
-        <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">FOOTBALL</div>
+        <div class="font-display font-extrabold text-navy text-[15px] leading-none">LEGACY</div>
+        <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">LEATHER</div>
       </div>
     </a>
-    <n.av class="hidden lg:flex items-center gap-5">
+    <nav class="hidden lg:flex items-center gap-5">
       <a href="/"             class="nav-link">Home</a>
-      <a href="/designer"   class="nav-link">Designer</a>
+      <a href="/inspiration"   class="nav-link">Inspiration</a>
       <a href="/manufacturing"class="nav-link">Manufacturing</a>
       <a href="/oem"          class="nav-link">OEM</a>
       <a href="/industry-solutions" class="nav-link active">Industries</a>
@@ -174,7 +174,7 @@
       <a href="/contact" class="btn-gold px-4 py-2 text-xs uppercase tracking-wider">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         Request Quote
-  </a>.
+      </a>
       <button class="w-8 h-8 rounded-lg hover:bg-navy/5 flex items-center justify-center text-navy/50">
         <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
       </button>
@@ -197,11 +197,11 @@ font-weight:800;
 font-size:80px;
 line-height:1.05;
 color:#1B2035;">
-      One factory.<br/>
+      One workshop.<br/>
       <span class="text-gold">Five tailored programs.</span>
     </h1>
     <p class="text-gray-400 text-base leading-relaxed max-w-xl">
-      Whether you're a Premier League academy, a global sports brand or a national
+      Whether you're a fashion retailer, an e-commerce brand or a national
       distributor — we build the production package, MOQs and pricing structure
       around your business model.
     </p>
@@ -279,7 +279,7 @@ color:#1B2035;">
     {{-- Fallback if DB empty --}}
     @if($solutions->isEmpty())
     <div class="text-center py-20 bg-white rounded-2xl border border-gray-100">
-      <div class="text-5xl mb-4">⚽</div>
+      <div class="text-5xl mb-4">🧥</div>
       <p class="text-gray-400 text-sm">No solutions found. Run <code class="bg-gray-100 px-2 py-0.5 rounded">php artisan db:seed</code></p>
     </div>
     @endif
@@ -296,15 +296,15 @@ color:#1B2035;">
       <div>
         <div class="flex items-center gap-2.5 mb-4">
           <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center">
-            <span class="text-white font-display font-extrabold text-sm">P</span>
+            <span class="text-white font-display font-extrabold text-sm">L</span>
           </div>
           <div>
-            <div class="font-display font-extrabold text-white text-[15px] leading-none">PROSPHERE</div>
-            <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">FOOTBALL</div>
+            <div class="font-display font-extrabold text-white text-[15px] leading-none">LEGACY</div>
+            <div class="font-display font-bold text-gold text-[10px] tracking-[.12em] leading-none mt-0.5">LEATHER</div>
           </div>
         </div>
         <p class="text-white/40 text-sm leading-relaxed mb-5">
-          We manufacture custom football solutions for clubs, academies, sports brands, distributors, and international buyers worldwide. OEM, private label and bulk production across 40+ countries.
+          We craft custom leather jacket solutions for retailers, boutiques, fashion brands, distributors, and international buyers worldwide. OEM, private label and bulk production across 40+ countries.
         </p>
         <div class="flex gap-2">
           <a href="#" class="soc-btn" aria-label="Instagram">
@@ -325,7 +325,7 @@ color:#1B2035;">
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">COMPANY</h4>
         <ul class="space-y-2.5">
-          @foreach([['Brand Story','brand-story'], ['Manufacturing','manufacturing'], ['Innovation Lab','innovation'], ['Certifications','certifications'], ['Global Projects','global-projects'],] as $item)
+          @foreach([['Brand Story','brand-story'], ['Manufacturing','manufacturing'], ['Explore Our Brand','inspiration'], ['Certifications','certifications'], ['Global Projects','global-projects'],] as $item)
           <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
           @endforeach
         </ul>
@@ -335,11 +335,11 @@ color:#1B2035;">
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-widest mb-4">Business</h4>
         <ul class="space-y-2.5">
           @foreach([
-  ['Custom Designer','designer'],
+  ['Inspiration','inspiration'],
   ['OEM & Private Label', 'oem'],
   ['Industry Solutions', 'industry-solutions'],
   ['Distributor Portal', 'distributors'],
-  ['Compare Footballs', 'compare'],
+  ['Compare Jackets', 'compare'],
 ] as $item)
 <li><a href="/{{ $item[1] }}" class="text-white/40 hover:text-white text-sm transition-colors">{{ $item[0] }}</a></li>
 @endforeach
@@ -351,7 +351,7 @@ color:#1B2035;">
         <address class="not-italic text-white/40 text-sm space-y-3 leading-relaxed">
           <div class="flex items-start gap-2">
             <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span>Prosphere Industrial Park,<br/>Sialkot, Pakistan</span>
+            <span>Legacy Leather Industrial Park,<br/>Sialkot, Pakistan</span>
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
@@ -359,14 +359,14 @@ color:#1B2035;">
           </div>
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            <a href="mailto:export@prospherefootball.com" class="hover:text-white transition-colors">export@prospherefootball.com</a>
+            <a href="mailto:export@legacyleather.com" class="hover:text-white transition-colors">export@legacyleather.com</a>
           </div>
         </address>
       </div>
     </div>
 
     <div class="border-t border-white/8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="text-white/30 text-xs">© {{ date('Y') }} Prosphere Football. All rights reserved.</p>
+      <p class="text-white/30 text-xs">© {{ date('Y') }} Legacy Leather. All rights reserved.</p>
       <p class="text-white/30 text-xs">Crafted in Sialkot · Trusted Worldwide</p>
     </div>
   </div>
@@ -388,7 +388,7 @@ color:#1B2035;">
     </div>
 
     <form id="quote-form" onsubmit="submitQuote(event)" class="space-y-4">
-      <input type="hidden" id="modal-industry-type" name="industry_type" value="football_clubs"/>
+      <input type="hidden" id="modal-industry-type" name="industry_type" value="fashion_retailers"/>
 
       <div class="grid grid-cols-2 gap-3">
         <div>
@@ -435,15 +435,15 @@ const CSRF = document.querySelector('meta[name=csrf-token]')?.content || '';
 
 // Map solution number to industry_type key
 const typeMap = {
-  '01': 'football_clubs',
-  '02': 'academies',
-  '03': 'sports_brands',
-  '04': 'retailers',
+  '01': 'fashion_retailers',
+  '02': 'boutiques',
+  '03': 'fashion_brands',
+  '04': 'distributors',
   '05': 'events',
 };
 
 function openModal(solNum, title) {
-  document.getElementById('modal-industry-type').value = typeMap[solNum] || 'football_clubs';
+  document.getElementById('modal-industry-type').value = typeMap[solNum] || 'fashion_retailers';
   document.getElementById('modal-subtitle').textContent = title + ' — We\'ll respond within 24 hours.';
   document.getElementById('quote-modal').classList.add('open');
 }

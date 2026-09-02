@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Login — Prosphere Football')
+@section('title', 'Login — Legacy Leathers')
 @section('content')
 
 <main class="max-w-md mx-auto px-5 py-16">

@@ -8,7 +8,7 @@ class GlobalProject extends Model
 {
     protected $fillable = [
         'country', 'country_code', 'client_name',
-        'project_type', 'balls_count', 'image',
+        'project_type', 'jackets_count', 'image',
         'flag_emoji', 'is_featured', 'is_active', 'sort_order',
     ];
 

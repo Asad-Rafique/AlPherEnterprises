@@ -7,9 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 class PartnerApplication extends Model
 {
     protected $fillable = [
-        'full_name','company','country','partnership_type',
-        'estimated_annual_volume','message','status',
-        'reference_code','reviewed_at',
+        'full_name',
+        'company',
+        'country',
+        'partnership_type',
+        'estimated_annual_volume',
+        'message',
+        'status',
+        'reference_code',
+        'reviewed_at',
     ];
 
     protected $casts = [
@@ -20,15 +26,15 @@ class PartnerApplication extends Model
     public static function partnershipTypes(): array
     {
         return [
-            'sports_retailer' => 'Sports Retailer',
-            'importer'        => 'Importer',
-            'distributor'     => 'Distributor',
-            'online_reseller' => 'Online Reseller',
+            'fashion_retailer'  => 'Fashion Retailer',
+            'importer'          => 'Importer',
+            'distributor'       => 'Distributor',
+            'online_reseller'   => 'Online Reseller',
         ];
     }
 
     public function generateReference(): string
     {
-        return 'PTR-' . strtoupper(substr(md5(uniqid()), 0, 9));
+        return 'LLP-' . strtoupper(substr(md5(uniqid()), 0, 9));
     }
 }

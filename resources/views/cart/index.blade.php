@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title','Your Cart — KickCraft')
+@section('title','Your Cart — legacy leathers')
 @section('content')
 <div class="max-w-5xl mx-auto px-5 py-10">
   <h1 class="font-display font-extrabold text-3xl text-navy mb-8">Your Cart</h1>

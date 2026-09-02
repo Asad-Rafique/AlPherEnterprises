@@ -34,12 +34,12 @@ class CartController extends Controller
         $request->validate([
             'product_id' => 'required|exists:gallery_products,id',
             'quantity'   => 'integer|min:1|max:50',
-            'size'       => 'nullable|in:3,4,5',
+            'size' => 'nullable|string|max:20',
         ]);
 
         $product = GalleryProduct::findOrFail($request->product_id);
         $sid     = $this->sessionId();
-        $size    = $request->size ?? $product->size ?? '5';
+        $size = $request->size ?? $product->size ?? 'M';
         $qty     = $request->quantity ?? 1;
 
         $item = CartItem::firstOrNew([

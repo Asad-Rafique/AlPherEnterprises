@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Your Cart — Prosphere Football')
+@section('title', 'Your Cart — legacy leathers')
 @section('content')
 
 <main class="max-w-6xl mx-auto px-5 py-12">

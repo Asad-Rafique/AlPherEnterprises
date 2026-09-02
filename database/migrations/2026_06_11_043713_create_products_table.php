@@ -27,8 +27,8 @@ return new class extends Migration
             $table->string('image')->nullable();
             $table->string('image_url')->nullable();
 
-            $table->string('size')->default('5');
-            $table->string('material')->default('PU Leather');
+            $table->string('size')->default('M');
+$table->string('material')->default('Genuine Leather');
 
             $table->text('description')->nullable();
 

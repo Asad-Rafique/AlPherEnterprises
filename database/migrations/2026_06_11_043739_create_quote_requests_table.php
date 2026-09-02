@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('company')->nullable();
             $table->string('country')->nullable();
             $table->string('phone')->nullable();
-            $table->string('ball_type')->nullable();
+        $table->string('product_type')->nullable();
             $table->integer('quantity')->nullable();
             $table->text('message')->nullable();
             $table->enum('status', ['new', 'in_progress', 'completed'])->default('new');

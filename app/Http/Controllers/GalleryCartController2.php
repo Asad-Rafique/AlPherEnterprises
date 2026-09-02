@@ -51,7 +51,7 @@ class GalleryCartController2 extends Controller
                 'session_id'         => $sid,
                 'gallery_product_id' => $product->id,
                 'quantity'           => $qty,
-                'size'               => $product->size ?? '5',
+'size' => $product->size ?? 'M',
                 'unit_price'         => $product->price,
             ]);
         }

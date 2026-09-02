@@ -30,7 +30,7 @@ class DistributorController extends Controller
         DistributorApplication::create($request->validated());
 
         return redirect()
-            ->route('distributors')
+            ->route('distributors.index')
             ->with('status', 'Thanks — your application has been received. Our team responds within 2 business days.');
     }
 }
